@@ -26,3 +26,9 @@ This system runs by itself. Nobody should have to ask for a crawl.
   Every job, detail and link in the app comes from the employer's or
   commission's own official website. A listing without an official apply
   page or official advertisement PDF does not enter the app.
+
+## Indeed rule (Sheeraz, 2026-12-30)
+Indeed is a signal only, never a source. If a new employer/department is
+spotted there, find its official website, add that official source to
+sources.json/institutions.json, and take jobs only from the official page.
+No Indeed listing, link, or detail ever enters jobs.json.
