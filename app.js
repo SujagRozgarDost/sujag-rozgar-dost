@@ -35,7 +35,11 @@ function isMatch(j){
   const qOk=qi>=0&&(qj<0||qi>=qj);
   const aOk=!profile.age||((!j.ageMin||profile.age>=j.ageMin)&&(!j.ageMax||profile.age<=j.ageMax));
   const distOk=profile.district&&(j.areaNote||"").toLowerCase().includes(profile.district.toLowerCase());
-  const rOk=distOk||!profile.province||profile.province==="All Pakistan"||regionOf(j)===profile.province||regionOf(j)==="Pakistan";
+  // Domicile rule: a Badin (Sindh) user matches Sindh + Federal jobs only.
+  // Another province's job (e.g. Balochistan) is NOT matched; it only shows
+  // when the user taps that province filter or All Jobs.
+  const rOk=distOk||!profile.province||profile.province==="All Pakistan"
+    ||regionOf(j)===profile.province||regionOf(j)==="Federal";
   return qOk&&aOk&&rOk;
 }
 function filtered(){
