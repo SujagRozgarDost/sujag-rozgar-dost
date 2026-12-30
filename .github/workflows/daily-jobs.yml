@@ -30,6 +30,7 @@ jobs:
             echo "No job changes today."
           else
             git commit -m "Daily jobs update from official sources"
+            git pull --rebase origin main || git rebase --abort
             git push
           fi
 
