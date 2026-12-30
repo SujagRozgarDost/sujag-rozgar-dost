@@ -175,6 +175,146 @@
    "url": "https://balochistan.gov.pk/",
    "jobType": "govt",
    "areaScope": "Balochistan"
+  },
+  {
+   "name": "Sindh Police (official jobs page)",
+   "type": "generic_links",
+   "url": "https://sindhpolice.gov.pk/jobs",
+   "jobType": "govt",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "Sindh Education & Literacy Department",
+   "type": "generic_links",
+   "url": "https://www.sindheducation.gov.pk/",
+   "jobType": "govt",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "Sindh Health Department",
+   "type": "generic_links",
+   "url": "https://health.sindh.gov.pk/",
+   "jobType": "govt",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "iWork4Sindh (Sindh Information Department job portal)",
+   "type": "generic_links",
+   "url": "https://www.iwork4sindh.com/",
+   "jobType": "govt",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "University of Karachi",
+   "type": "generic_links",
+   "url": "https://uok.edu.pk/",
+   "jobType": "govt",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "NED University Karachi",
+   "type": "generic_links",
+   "url": "https://www.neduet.edu.pk/",
+   "jobType": "govt",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "Dow University of Health Sciences Karachi",
+   "type": "generic_links",
+   "url": "https://www.duhs.edu.pk/",
+   "jobType": "govt",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "Sindh Agriculture University Tando Jam",
+   "type": "generic_links",
+   "url": "https://sau.edu.pk/",
+   "jobType": "govt",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "HESCO Hyderabad Electric",
+   "type": "generic_links",
+   "url": "https://hesco.gov.pk/",
+   "jobType": "govt",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "SEPCO Sukkur Electric",
+   "type": "generic_links",
+   "url": "https://sepco.com.pk/",
+   "jobType": "govt",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "K-Electric Careers",
+   "type": "generic_links",
+   "url": "https://www.ke.com.pk/careers/",
+   "jobType": "private",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "Sui Southern Gas Company",
+   "type": "generic_links",
+   "url": "https://www.ssgc.com.pk/",
+   "jobType": "govt",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "Pakistan Railways",
+   "type": "generic_links",
+   "url": "https://www.pakrail.gov.pk/",
+   "jobType": "govt",
+   "areaScope": "Pakistan"
+  },
+  {
+   "name": "NADRA Careers",
+   "type": "generic_links",
+   "url": "https://www.nadra.gov.pk/careers/",
+   "jobType": "govt",
+   "areaScope": "Pakistan"
+  },
+  {
+   "name": "Election Commission of Pakistan",
+   "type": "generic_links",
+   "url": "https://ecp.gov.pk/",
+   "jobType": "govt",
+   "areaScope": "Pakistan"
+  },
+  {
+   "name": "UBL Careers",
+   "type": "generic_links",
+   "url": "https://www.ubldigital.com/careers",
+   "jobType": "private",
+   "areaScope": "Pakistan"
+  },
+  {
+   "name": "HANDS Pakistan",
+   "type": "generic_links",
+   "url": "https://hands.org.pk/",
+   "jobType": "private",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "SRSO Sindh Rural Support Organization",
+   "type": "generic_links",
+   "url": "https://srso.org.pk/",
+   "jobType": "private",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "TRDP Thardeep Rural Development Programme",
+   "type": "generic_links",
+   "url": "https://thardeep.org/",
+   "jobType": "private",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "Engro Careers",
+   "type": "generic_links",
+   "url": "https://www.engro.com/careers/",
+   "jobType": "private",
+   "areaScope": "Pakistan"
   }
  ]
 }
