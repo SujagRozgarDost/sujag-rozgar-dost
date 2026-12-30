@@ -1,0 +1,45 @@
+name: Daily jobs update (official sources)
+
+on:
+  schedule:
+    # 04:00 UTC = 9:00 AM PKT, and 14:00 UTC = 7:00 PM PKT
+    - cron: "0 4 * * *"
+    - cron: "0 14 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Crawl official sources and update jobs.json
+        run: python3 crawler/crawl.py
+      - name: Commit updated jobs
+        run: |
+          git config user.name "Sujag Rozgar Dost Bot"
+          git config user.email "sujagmuashro@gmail.com"
+          git add jobs.json
+          if git diff --cached --quiet; then
+            echo "No job changes today."
+          else
+            git commit -m "Daily jobs update from official sources"
+            git push
+          fi
+
+      - name: Open an issue if the crawler fails
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.create({
+              owner: context.repo.owner, repo: context.repo.repo,
+              title: "Daily jobs crawler failed — " + new Date().toISOString().slice(0,10),
+              body: "The scheduled official-source crawl failed. Check the Actions run log; a source site may have changed its page or blocked the crawler. Fix crawler/sources.json or crawler/crawl.py, then run the workflow manually."
+            });
