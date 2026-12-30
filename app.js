@@ -136,3 +136,18 @@ try{const cv=JSON.parse(localStorage.getItem("srd-cv")||"{}");
 fetch("jobs.json").then(r=>r.json()).then(d=>{jobs=d.jobs||[];updated=d.updated||"";render()}).catch(()=>render());
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 render();
+
+// Install prompt (PWA strength: one-tap install on Android/Chrome)
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;
+  const b=document.getElementById("install-btn");
+  b.textContent={en:"Install App (Free)",sd:"ايپ انسٽال ڪريو (مفت)",ur:"App Install karen (Free)"}[lang];
+  b.style.display="block";});
+document.getElementById("install-btn").onclick=async()=>{
+  if(!deferredInstall)return;deferredInstall.prompt();
+  await deferredInstall.userChoice;deferredInstall=null;
+  document.getElementById("install-btn").style.display="none";};
+// Offline notice
+window.addEventListener("offline",()=>{document.getElementById("updated").textContent="Offline — saved jobs dikh rahi hain";});
+
+document.getElementById("apk-btn").textContent={en:"Download Android App (APK) — Free",sd:"اينڊرائيڊ ايپ ڊائون لوڊ ڪريو (APK) — مفت",ur:"Android App Download karen (APK) — Free"}[lang];
