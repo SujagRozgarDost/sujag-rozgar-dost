@@ -35,6 +35,20 @@ MONTHS = {m: i for i, m in enumerate(
 MONTHS.update({m[:3]: i for m, i in list(MONTHS.items())})
 
 
+def fetch_pdf_text(url, timeout=45):
+    """Download an official advertisement PDF and extract its text."""
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        print("  pypdf missing, PDF skipped:", url); return ""
+    import io
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        data = r.read(15_000_000)
+    reader = PdfReader(io.BytesIO(data))
+    return "\n".join((pg.extract_text() or "") for pg in reader.pages[:12])
+
+
 def fetch(url, timeout=30):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -148,7 +162,7 @@ def area_from_location(location, default):
     return default
 
 
-def make_job(source, title, detail_url, text, location=""):
+def make_job(source, title, detail_url, text, location="", is_pdf=False):
     last = last_date_from(text)
     if not last:
         print(f"  skip (no exact last date on official page): {title} {detail_url}")
@@ -166,9 +180,10 @@ def make_job(source, title, detail_url, text, location=""):
         "qualificationNote": "",
         "ageMin": None, "ageMax": None,
         "posts": "", "fee": "", "documents": "",
-        "applyMethod": "Online apply official website par",
-        "applyUrl": detail_url,
-        "adPdfUrl": None,
+        "applyMethod": ("Official advertisement PDF parhen, usi me apply ka tareeqa diya hai"
+                        if is_pdf else "Online apply official website par"),
+        "applyUrl": None if is_pdf else detail_url,
+        "adPdfUrl": detail_url if is_pdf else None,
         "lastDate": last.isoformat(),
         "postedAt": TODAY.isoformat(),
         "sourceName": f"{source['name']} official website (crawler, {TODAY.isoformat()})",
@@ -235,12 +250,15 @@ def crawl_generic(source):
         seen.add(url)
         if len(seen) > 60:
             break
+        is_pdf = url.lower().split("?")[0].endswith(".pdf")
         try:
-            body = page_text(fetch(url))
+            body = fetch_pdf_text(url) if is_pdf else page_text(fetch(url))
         except Exception as e:
             print(f"  fetch failed {url}: {e}")
             continue
-        job = make_job(source, text, url, body)
+        if not body.strip():
+            continue
+        job = make_job(source, text, url, body, is_pdf=is_pdf)
         if job:
             jobs.append(job)
     return jobs
