@@ -1,0 +1,180 @@
+{
+ "comment": "OFFICIAL SOURCES ONLY (owner rule 2026-12-30). Every source is the employer's or commission's own website. Third-party job blogs/aggregators are never used, not even for discovery.",
+ "sources": [
+  {
+   "areaScope": "Pakistan",
+   "jobType": "private",
+   "name": "Indus Hospital & Health Network",
+   "type": "indus_portal",
+   "url": "https://jobportal.tih.org.pk/"
+  },
+  {
+   "areaScope": "Sindh",
+   "jobType": "govt",
+   "name": "PPHI Sindh",
+   "type": "generic_links",
+   "url": "https://pphisindh.org/careers/current_jobs.php"
+  },
+  {
+   "areaScope": "Federal",
+   "jobType": "govt",
+   "name": "National Job Portal (Federal)",
+   "type": "generic_links",
+   "url": "https://njp.gov.pk/"
+  },
+  {
+   "areaScope": "Federal",
+   "jobType": "govt",
+   "name": "FPSC",
+   "type": "generic_links",
+   "url": "https://www.fpsc.gov.pk/"
+  },
+  {
+   "areaScope": "Sindh",
+   "jobType": "govt",
+   "name": "SPSC Sindh",
+   "type": "generic_links",
+   "url": "https://spsc.gov.pk/"
+  },
+  {
+   "areaScope": "Punjab",
+   "jobType": "govt",
+   "name": "PPSC Punjab",
+   "type": "generic_links",
+   "url": "https://www.ppsc.gop.pk/"
+  },
+  {
+   "areaScope": "Khyber Pakhtunkhwa",
+   "jobType": "govt",
+   "name": "KPPSC",
+   "type": "generic_links",
+   "url": "https://kppsc.gov.pk/"
+  },
+  {
+   "areaScope": "Balochistan",
+   "jobType": "govt",
+   "name": "BPSC Balochistan",
+   "type": "generic_links",
+   "url": "https://bpsc.gob.pk/"
+  },
+  {
+   "areaScope": "Sindh",
+   "jobType": "govt",
+   "name": "STS (Sukkur IBA Testing Service)",
+   "type": "generic_links",
+   "url": "https://apply.sts.net.pk/"
+  },
+  {
+   "areaScope": "Pakistan",
+   "jobType": "govt",
+   "name": "NTS",
+   "type": "generic_links",
+   "url": "https://www.nts.org.pk/"
+  },
+  {
+   "areaScope": "Khyber Pakhtunkhwa",
+   "jobType": "govt",
+   "name": "ETEA KP",
+   "type": "generic_links",
+   "url": "https://etea.online/"
+  },
+  {
+   "areaScope": "Sindh",
+   "jobType": "private",
+   "name": "SIUT Karachi",
+   "type": "generic_links",
+   "url": "https://siut.org/careers/"
+  },
+  {
+   "areaScope": "Sindh",
+   "jobType": "private",
+   "name": "Aga Khan University Hospital",
+   "type": "generic_links",
+   "url": "https://www.aku.edu/careers/Pages/home.aspx"
+  },
+  {
+   "areaScope": "Pakistan",
+   "jobType": "private",
+   "name": "Meezan Bank Careers",
+   "type": "generic_links",
+   "url": "https://www.meezanbank.com/careers/"
+  },
+  {
+   "areaScope": "Pakistan",
+   "jobType": "private",
+   "name": "HBL Careers",
+   "type": "generic_links",
+   "url": "https://www.hblpeople.com/"
+  },
+  {
+   "name": "University of Sindh Jamshoro",
+   "type": "generic_links",
+   "url": "https://usindh.edu.pk/",
+   "jobType": "govt",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "Mehran University Jamshoro",
+   "type": "generic_links",
+   "url": "https://www.muet.edu.pk/",
+   "jobType": "govt",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "LUMHS Jamshoro",
+   "type": "generic_links",
+   "url": "https://www.lumhs.edu.pk/",
+   "jobType": "govt",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "SMBBMU Larkana",
+   "type": "generic_links",
+   "url": "https://www.smbbmu.edu.pk/",
+   "jobType": "govt",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "Shah Abdul Latif University Khairpur",
+   "type": "generic_links",
+   "url": "https://salu.edu.pk/",
+   "jobType": "govt",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "Sukkur IBA University",
+   "type": "generic_links",
+   "url": "https://www.iba-suk.edu.pk/",
+   "jobType": "govt",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "Sindh Government Jobs Portal",
+   "type": "generic_links",
+   "url": "https://sjp.gos.pk/",
+   "jobType": "govt",
+   "areaScope": "Sindh"
+  },
+  {
+   "name": "Punjab Job Portal",
+   "type": "generic_links",
+   "url": "https://www.jobs.punjab.gov.pk/",
+   "jobType": "govt",
+   "areaScope": "Punjab"
+  },
+  {
+   "name": "KP Government Jobs",
+   "type": "generic_links",
+   "url": "https://www.kp.gov.pk/",
+   "jobType": "govt",
+   "areaScope": "Khyber Pakhtunkhwa"
+  },
+  {
+   "name": "Balochistan Government",
+   "type": "generic_links",
+   "url": "https://balochistan.gov.pk/",
+   "jobType": "govt",
+   "areaScope": "Balochistan"
+  }
+ ]
+}

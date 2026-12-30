@@ -1,0 +1,156 @@
+{
+ "comment": "District coverage map. The crawler + daily health check expand official sources district by district from this list, so no one has to ask for their district. For each district, official sources to cover: DHQ/THQ hospitals, district government departments, universities/colleges, NGOs, banks, sugar mills/factories, schools.",
+ "priority": "Sindh districts first, then Punjab, KP, Balochistan, AJK, GB",
+ "districts": [
+  {
+   "district": "Badin",
+   "province": "Sindh",
+   "status": "covered"
+  },
+  {
+   "district": "Hyderabad",
+   "province": "Sindh",
+   "status": "covered"
+  },
+  {
+   "district": "Karachi Central",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Karachi East",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Karachi South",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Karachi West",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Korangi",
+   "province": "Sindh",
+   "status": "covered"
+  },
+  {
+   "district": "Malir",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Keamari",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Sukkur",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Larkana",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Mirpurkhas",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Shaheed Benazirabad (Nawabshah)",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Khairpur",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Dadu",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Thatta",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Sujawal",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Tando Allahyar",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Tando Muhammad Khan",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Matiari",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Jamshoro",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Sanghar",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Umerkot",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Tharparkar",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Jacobabad",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Shikarpur",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Kashmore",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Ghotki",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Qambar Shahdadkot",
+   "province": "Sindh",
+   "status": "expanding"
+  },
+  {
+   "district": "Naushahro Feroze",
+   "province": "Sindh",
+   "status": "expanding"
+  }
+ ]
+}

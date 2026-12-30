@@ -1,0 +1,287 @@
+#!/usr/bin/env python3
+"""
+Sujag Rozgar Dost — daily official-source job crawler.
+
+Reads crawler/sources.json (official employer/commission websites only),
+collects currently-open postings, merges them into ../jobs.json, removes
+expired jobs, and dedupes. Runs free on GitHub Actions (see
+.github/workflows/daily-jobs.yml). Standard library only.
+
+Rules baked in:
+- Sources are official websites only; third-party job blogs are never used.
+- applyUrl is always the official detail/apply page on the source's domain.
+- A job is only added when an exact last date can be read from the official
+  page; otherwise it is skipped and logged (never invented).
+- Existing verified/manual listings are kept; expired ones are removed.
+"""
+import json
+import re
+import sys
+import urllib.request
+import urllib.parse
+from datetime import date, datetime
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCES = ROOT / "crawler" / "sources.json"
+JOBS = ROOT / "jobs.json"
+TODAY = date.today()
+UA = {"User-Agent": "SujagRozgarDost-Crawler/1.0 (+https://github.com/SujagRozgarDost/sujag-rozgar-dost)"}
+
+MONTHS = {m: i for i, m in enumerate(
+    ["january", "february", "march", "april", "may", "june", "july",
+     "august", "september", "october", "november", "december"], 1)}
+MONTHS.update({m[:3]: i for m, i in list(MONTHS.items())})
+
+
+def fetch(url, timeout=30):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        charset = r.headers.get_content_charset() or "utf-8"
+        return r.read().decode(charset, errors="replace")
+
+
+class LinkParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []          # (href, text)
+        self._href = None
+        self._text = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self._href = dict(attrs).get("href")
+            self._text = []
+
+    def handle_data(self, data):
+        if self._href is not None:
+            self._text.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self._href:
+            self.links.append((self._href, " ".join("".join(self._text).split())))
+            self._href = None
+
+
+def page_text(html):
+    html = re.sub(r"(?is)<(script|style).*?</\1>", " ", html)
+    text = re.sub(r"(?s)<[^>]+>", "\n", html)
+    lines = [ln.strip() for ln in text.splitlines()]
+    return "\n".join(ln for ln in lines if ln)
+
+
+def parse_date(text):
+    """Find an exact date like '3 January 2027', 'January 3, 2027', '03-01-2027'."""
+    if not text:
+        return None
+    m = re.search(r"(\d{1,2})(?:st|nd|rd|th)?[\s\-/]([A-Za-z]{3,9})[\s\-/,]+(\d{4})", text)
+    if m and m.group(2).lower() in MONTHS:
+        try:
+            return date(int(m.group(3)), MONTHS[m.group(2).lower()], int(m.group(1)))
+        except ValueError:
+            pass
+    m = re.search(r"([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})", text)
+    if m and m.group(1).lower() in MONTHS:
+        try:
+            return date(int(m.group(3)), MONTHS[m.group(1).lower()], int(m.group(2)))
+        except ValueError:
+            pass
+    m = re.search(r"(\d{1,2})[-/](\d{1,2})[-/](\d{4})", text)
+    if m:
+        try:
+            return date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+        except ValueError:
+            pass
+    return None
+
+
+def last_date_from(text):
+    """Prefer a date near 'last date / closing / deadline', else first future date."""
+    for kw in ("last date", "closing date", "deadline", "apply by", "last day"):
+        for m in re.finditer(kw, text, re.I):
+            d = parse_date(text[m.start():m.start() + 160])
+            if d:
+                return d
+    return None
+
+
+def guess_qualification(text):
+    t = text.lower()
+    for label, pats in [
+        ("Master", ["master", "mphil", "m.phil", "fcps", "ms "]),
+        ("Bachelor", ["bachelor", "graduate", "mbbs", "bds", "bs ", "b.sc", "bsc", "pharm"]),
+        ("Intermediate", ["intermediate", "fsc", "fa ", "hsc"]),
+        ("Matric", ["matric", "ssc", "secondary"]),
+        ("Middle", ["middle"]),
+        ("Primary", ["primary"]),
+    ]:
+        if any(p in t for p in pats):
+            return label
+    return "Bachelor"
+
+
+def area_from_location(location, default):
+    loc = (location or "").lower()
+    sindh = ["karachi", "hyderabad", "badin", "sukkur", "larkana", "mirpurkhas",
+             "nawabshah", "thatta", "sujawal", "tando", "dadu", "khairpur",
+             "jacobabad", "shikarpur", "sanghar", "umerkot", "tharparkar", "ghotki"]
+    punjab = ["lahore", "rawalpindi", "multan", "faisalabad", "gujranwala",
+              "sialkot", "bahawalpur", "sargodha", "muzaffargarh", "dg khan",
+              "dera ghazi", "rahim yar", "murree", "sahiwal"]
+    kp = ["peshawar", "mardan", "swat", "abbottabad", "kohat", "bannu", "dera ismail"]
+    bal = ["quetta", "gwadar", "sui", "dera bugti", "khuzdar", "turbat"]
+    if "islamabad" in loc:
+        return "Federal"
+    if any(c in loc for c in sindh):
+        return "Sindh"
+    if any(c in loc for c in punjab):
+        return "Punjab"
+    if any(c in loc for c in kp):
+        return "Khyber Pakhtunkhwa"
+    if any(c in loc for c in bal):
+        return "Balochistan"
+    if "azad kashmir" in loc or "muzaffarabad" in loc:
+        return "Azad Kashmir"
+    if "gilgit" in loc or "skardu" in loc:
+        return "Gilgit-Baltistan"
+    return default
+
+
+def make_job(source, title, detail_url, text, location=""):
+    last = last_date_from(text)
+    if not last:
+        print(f"  skip (no exact last date on official page): {title} {detail_url}")
+        return None
+    if last < TODAY:
+        return None
+    return {
+        "id": abs(hash(detail_url)) % 10_000_000,
+        "title": title.strip()[:160],
+        "department": source["name"],
+        "jobType": source["jobType"],
+        "areaScope": area_from_location(location, source.get("areaScope", "Pakistan")),
+        "areaNote": location.strip()[:160],
+        "minQualification": guess_qualification(text),
+        "qualificationNote": "",
+        "ageMin": None, "ageMax": None,
+        "posts": "", "fee": "", "documents": "",
+        "applyMethod": "Online apply official website par",
+        "applyUrl": detail_url,
+        "adPdfUrl": None,
+        "lastDate": last.isoformat(),
+        "postedAt": TODAY.isoformat(),
+        "sourceName": f"{source['name']} official website (crawler, {TODAY.isoformat()})",
+        "sourceUrl": detail_url,
+        "verified": True,
+    }
+
+
+def crawl_indus(source):
+    """Indus Hospital portal: list page links JobDetail.aspx?PostId=NNNN."""
+    html = fetch(source["url"])
+    p = LinkParser(); p.feed(html)
+    seen, jobs = set(), []
+    for href, text in p.links:
+        if "JobDetail.aspx" not in href:
+            continue
+        url = urllib.parse.urljoin(source["url"], href)
+        if url in seen:
+            continue
+        seen.add(url)
+        try:
+            detail = fetch(url)
+        except Exception as e:
+            print(f"  fetch failed {url}: {e}")
+            continue
+        body = page_text(detail)
+        title = text if len(text) > 3 else ""
+        if not title:
+            m = re.search(r"Job Description\s*\n(.+)", body)
+            title = m.group(1).strip() if m else "Indus Hospital vacancy"
+        loc = ""
+        m = re.search(r"Location:\s*(.+)", body)
+        if m:
+            loc = m.group(1).strip()
+        job = make_job(source, title, url, body, loc)
+        if job:
+            jobs.append(job)
+    return jobs
+
+
+JOB_WORDS = ("job", "career", "vacanc", "advertisement", "apply", "recruit",
+             "hiring", "position", "opening", "bps-", "pps-")
+
+
+def crawl_generic(source):
+    """Generic official careers page: follow job-looking links, read details."""
+    html = fetch(source["url"])
+    p = LinkParser(); p.feed(html)
+    base_host = urllib.parse.urlparse(source["url"]).netloc
+    seen, jobs = set(), []
+    for href, text in p.links:
+        url = urllib.parse.urljoin(source["url"], href)
+        if urllib.parse.urlparse(url).netloc != base_host:
+            continue  # official domain only
+        hay = (href + " " + text).lower()
+        if not any(w in hay for w in JOB_WORDS) or len(text) < 8:
+            continue
+        if url in seen or url.rstrip("/") == source["url"].rstrip("/"):
+            continue
+        seen.add(url)
+        if len(seen) > 60:
+            break
+        try:
+            body = page_text(fetch(url))
+        except Exception as e:
+            print(f"  fetch failed {url}: {e}")
+            continue
+        job = make_job(source, text, url, body)
+        if job:
+            jobs.append(job)
+    return jobs
+
+
+CRAWLERS = {"indus_portal": crawl_indus, "generic_links": crawl_generic}
+
+
+def main():
+    sources = json.loads(SOURCES.read_text())["sources"]
+    data = json.loads(JOBS.read_text()) if JOBS.exists() else {"jobs": []}
+    existing = data.get("jobs", [])
+
+    # drop expired
+    kept = [j for j in existing
+            if not j.get("lastDate") or j["lastDate"] >= TODAY.isoformat()]
+    print(f"existing {len(existing)}, kept after expiry {len(kept)}")
+
+    by_url = {j.get("applyUrl") for j in kept if j.get("applyUrl")}
+    by_key = {(j["title"].lower(), j["department"].lower()) for j in kept}
+    added = 0
+    for source in sources:
+        fn = CRAWLERS.get(source["type"])
+        if not fn:
+            continue
+        print(f"== {source['name']} ({source['url']})")
+        try:
+            found = fn(source)
+        except Exception as e:
+            print(f"  source failed: {e}")
+            continue
+        print(f"  open postings with exact last date: {len(found)}")
+        for job in found:
+            key = (job["title"].lower(), job["department"].lower())
+            if job["applyUrl"] in by_url or key in by_key:
+                continue
+            kept.append(job)
+            by_url.add(job["applyUrl"]); by_key.add(key)
+            added += 1
+    kept.sort(key=lambda j: (j.get("lastDate") or "9999", j["title"]))
+    out = {"updated": TODAY.isoformat(), "jobs": kept}
+    JOBS.write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    govt = sum(1 for j in kept if j["jobType"] == "govt")
+    print(f"done: {len(kept)} jobs ({govt} govt, {len(kept)-govt} private), {added} new")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
