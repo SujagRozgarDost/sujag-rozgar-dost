@@ -58,7 +58,7 @@ function jobCard(j){
   else if(j.adPdfUrl)btn='<a class="btn btn-main" target="_blank" rel="noopener" href="'+esc(j.adPdfUrl)+'">'+esc(L.adpdf)+"</a>";
   return '<article class="card"><div class="badges">'
     +'<span class="badge '+(j.jobType==="private"?"b-priv":"b-govt")+'">'+esc(j.jobType==="private"?L.priv:L.govt)+"</span>"
-    +'<span class="badge b-area">'+esc(j.areaScope||"")+"</span>"
+    +'<span class="badge b-area">'+esc(regionOf(j))+"</span>"
     +(isMatch(j)?'<span class="badge b-match">✓ '+esc(L.match)+"</span>":"")
     +(dl>=0&&dl<=3?'<span class="badge b-soon">'+esc(L.closing)+" · "+dl+" "+esc(L.daysLeft)+"</span>":"")
     +'</div><h3>'+esc(j.title)+'</h3><div class="dept">'+esc(j.department)+"</div>"
