@@ -876,6 +876,29 @@
    "verified": true
   },
   {
+   "id": 9780747,
+   "title": "Consultant - Infectious Diseases",
+   "department": "Indus Hospital & Health Network",
+   "jobType": "private",
+   "areaScope": "Pakistan",
+   "areaNote": "",
+   "minQualification": "Master",
+   "qualificationNote": "FCPS / Diplomate American Board / Equivalent · Experience: 07 plus years progressive experience. Preference will be given to the CPSP supervisor.",
+   "ageMin": null,
+   "ageMax": null,
+   "posts": "",
+   "fee": "",
+   "documents": "",
+   "applyMethod": "Apply online on the official website.",
+   "applyUrl": "https://jobportal.tih.org.pk/JobDetail.aspx?PostId=21471",
+   "adPdfUrl": null,
+   "lastDate": "2027-01-03",
+   "postedAt": "2026-12-30",
+   "sourceName": "Indus Hospital & Health Network official website (crawler, 2026-12-30)",
+   "sourceUrl": "https://jobportal.tih.org.pk/JobDetail.aspx?PostId=21471",
+   "verified": true
+  },
+  {
    "id": 8270778,
    "title": "Consultant - Microbiology",
    "department": "Indus Hospital & Health Network",
@@ -2302,7 +2325,7 @@
    "verified": true
   },
   {
-   "id": 8503142,
+   "id": 5306778,
    "title": "Find Job",
    "department": "iWork4Sindh (Sindh Information Department job portal)",
    "jobType": "govt",
