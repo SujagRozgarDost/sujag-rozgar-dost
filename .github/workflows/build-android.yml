@@ -1,0 +1,36 @@
+name: Build Android app (APK/AAB)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Install Bubblewrap
+        run: npm install -g @bubblewrap/cli
+      - name: Generate Android project from live PWA manifest
+        run: |
+          mkdir -p android && cd android
+          bubblewrap init --manifest=https://sujagrozgardost.github.io/sujag-rozgar-dost/manifest.webmanifest --directory=. || true
+          ls -la
+      - name: Build unsigned APK/AAB
+        run: |
+          cd android
+          bubblewrap build --skipSigning || bubblewrap build
+          ls -la *.apk *.aab || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sujag-rozgar-dost-android
+          path: |
+            android/*.apk
+            android/*.aab
+          if-no-files-found: warn
