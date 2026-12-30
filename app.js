@@ -19,7 +19,8 @@ function isMatch(j){
   if(!profile)return false;
   const qOk=QUAL_ORDER.indexOf(profile.qualification)>=QUAL_ORDER.indexOf(j.minQualification||"Primary");
   const aOk=!profile.age||((!j.ageMin||profile.age>=j.ageMin)&&(!j.ageMax||profile.age<=j.ageMax));
-  const rOk=!profile.province||profile.province==="All Pakistan"||j.areaScope===profile.province||j.areaScope==="Pakistan";
+  const distOk=profile.district&&(j.areaNote||"").toLowerCase().includes(profile.district.toLowerCase());
+  const rOk=distOk||!profile.province||profile.province==="All Pakistan"||j.areaScope===profile.province||j.areaScope==="Pakistan";
   return qOk&&aOk&&rOk;
 }
 function filtered(){
