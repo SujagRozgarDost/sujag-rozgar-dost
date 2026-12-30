@@ -144,8 +144,15 @@ $("p-save").onclick=()=>{
 ["c-name","c-city","c-qual","c-skills","c-exp","c-phone","c-email"].forEach(id=>$(id).oninput=renderCV);
 $("cv-copy").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText($("cv-preview").innerText);
 $("cv-print").onclick=()=>window.print();
-$("notif-enable").onclick=async()=>{if("Notification" in window)await Notification.requestPermission();render()};
-$("notif-test").onclick=()=>{if("Notification" in window&&Notification.permission==="granted")new Notification("Sujag Rozgar Dost",{body:t().tag})};
+$("notif-enable").onclick=async()=>{if("Notification" in window)await Notification.requestPermission();render();notifyMatched(true)};
+$("notif-test").onclick=async()=>{
+  if(!("Notification" in window))return;
+  if(Notification.permission!=="granted")await Notification.requestPermission();
+  render();
+  if(Notification.permission==="granted"){notifyMatched(true);
+    const r=await navigator.serviceWorker.ready.catch(()=>null);
+    if(r)r.showNotification("Sujag Rozgar Dost",{body:t().tag,icon:"logo.png",badge:"icon-192.png",tag:"srd-test"});
+  }};
 $("clear-data").onclick=()=>{["srd-profile","srd-marks","srd-cv"].forEach(k=>localStorage.removeItem(k));
   Object.keys(localStorage).filter(k=>k.startsWith("srd-notified-")).forEach(k=>localStorage.removeItem(k));
   profile=null;marks={};
@@ -157,7 +164,13 @@ if(profile){$("p-name").value=profile.name||"";$("p-qual").value=profile.qualifi
 try{const cv=JSON.parse(localStorage.getItem("srd-cv")||"{}");
   Object.keys(cv).forEach(id=>{if($(id))$(id).value=cv[id]});}catch(e){}
 fetch("jobs.json").then(r=>r.json()).then(d=>{jobs=d.jobs||[];updated=d.updated||"";render();notifyMatched()}).catch(()=>render());
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").then(async r=>{
+  try{
+    const st=await navigator.permissions.query({name:"periodic-background-sync"});
+    if(st.state==="granted"&&r.periodicSync)
+      await r.periodicSync.register("srd-daily",{minInterval:24*60*60*1000});
+  }catch(e){}
+}).catch(()=>{});
 render();
 
 // Install prompt (PWA strength: one-tap install on Android/Chrome)
@@ -176,7 +189,7 @@ window.addEventListener("offline",()=>{document.getElementById("updated").textCo
 function paintButtons(){const ib=document.getElementById("install-btn");if(ib)ib.textContent=T[lang].install;}paintButtons();
 
 // Professional matched-jobs notification
-function notifyMatched(){
+function notifyMatched(force){
   const L=t();const matched=jobs.filter(isMatch);
   const closing=matched.filter(j=>{const d=daysLeft(j.lastDate);return d!==null&&d>=0&&d<=3}).length;
   const banner=document.getElementById("match-banner");
@@ -185,7 +198,7 @@ function notifyMatched(){
   if(!matched.length||!("Notification" in window)||Notification.permission!=="granted")return;
   const today=new Date().toISOString().slice(0,10);
   const key="srd-notified-"+today+"-"+matched.length;
-  if(localStorage.getItem(key))return;localStorage.setItem(key,"1");
+  if(!force&&localStorage.getItem(key))return;localStorage.setItem(key,"1");
   const body=L.notifBody(matched.length)+(closing?" "+L.notifClosing(closing):"");
   if(navigator.serviceWorker&&navigator.serviceWorker.ready){
     navigator.serviceWorker.ready.then(r=>r.showNotification(L.notifTitle,{body,icon:"logo.png",badge:"icon-192.png",tag:"srd-matched"})).catch(()=>{try{new Notification(L.notifTitle,{body,icon:"logo.png"})}catch(e){}});
