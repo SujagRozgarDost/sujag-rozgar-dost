@@ -150,4 +150,4 @@ document.getElementById("install-btn").onclick=async()=>{
 // Offline notice
 window.addEventListener("offline",()=>{document.getElementById("updated").textContent=T[lang].offline;});
 
-function paintButtons(){document.getElementById("apk-btn").textContent=T[lang].apk;const ib=document.getElementById("install-btn");if(ib)ib.textContent=T[lang].install;}paintButtons();
+function paintButtons(){const ib=document.getElementById("install-btn");if(ib)ib.textContent=T[lang].install;}paintButtons();
