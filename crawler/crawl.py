@@ -125,7 +125,7 @@ def guess_qualification(text):
     for label, pats in [
         ("Master", ["master", "mphil", "m.phil", "fcps", "ms "]),
         ("Bachelor", ["bachelor", "graduate", "mbbs", "bds", "bs ", "b.sc", "bsc", "pharm"]),
-        ("Intermediate", ["intermediate", "fsc", "fa ", "hsc"]),
+        ("Intermediate", ["intermediate", "fsc", "fa ", "hsc", "diploma", "lhv", "midwife", "midwifery"]),
         ("Matric", ["matric", "ssc", "secondary"]),
         ("Middle", ["middle"]),
         ("Primary", ["primary"]),
@@ -144,7 +144,7 @@ def area_from_location(location, default):
               "sialkot", "bahawalpur", "sargodha", "muzaffargarh", "dg khan",
               "dera ghazi", "rahim yar", "murree", "sahiwal"]
     kp = ["peshawar", "mardan", "swat", "abbottabad", "kohat", "bannu", "dera ismail"]
-    bal = ["quetta", "gwadar", "sui", "dera bugti", "khuzdar", "turbat"]
+    bal = ["quetta", "gwadar", "sui", "dera bugti", "khuzdar", "turbat", "nok kundi", "chagai", "zhob", "loralai", "sibi", "mastung", "kalat", "panjgur", "lasbela", "hub"]
     if "islamabad" in loc:
         return "Federal"
     if any(c in loc for c in sindh):
@@ -162,26 +162,46 @@ def area_from_location(location, default):
     return default
 
 
-def make_job(source, title, detail_url, text, location="", is_pdf=False):
+JUNK_TITLES = {"jd:", "jd", "job description", "key responsibilities", "-",
+               "job detail", "responsibilities", "requirements", "qualifications",
+               "apply", "apply now", "click here", "view details", "details"}
+
+def validate_job(job, body=""):
+    """Hard gate: a job that fails any check is never published."""
+    title = job.get("title", "").strip()
+    if len(title) < 4 or title.lower() in JUNK_TITLES:
+        return f"junk title {title!r}"
+    if title.endswith(":"):
+        return f"fragment title {title!r}"
+    if not job.get("lastDate"):
+        return "no exact last date"
+    if not (job.get("applyUrl") or job.get("adPdfUrl")):
+        return "no official apply/advertisement link"
+    if body and title.lower() not in body.lower():
+        return "title not found on official page"
+    return None
+
+
+def make_job(source, title, detail_url, text, location="", is_pdf=False, qual_text="", experience=""):
     last = last_date_from(text)
     if not last:
         print(f"  skip (no exact last date on official page): {title} {detail_url}")
         return None
     if last < TODAY:
         return None
-    return {
+    job = {
         "id": abs(hash(detail_url)) % 10_000_000,
         "title": title.strip()[:160],
         "department": source["name"],
         "jobType": source["jobType"],
         "areaScope": area_from_location(location, source.get("areaScope", "Pakistan")),
         "areaNote": location.strip()[:160],
-        "minQualification": guess_qualification(text),
-        "qualificationNote": "",
+        "minQualification": guess_qualification(qual_text or text),
+        "qualificationNote": (qual_text + ((" · Experience: " + experience) if experience else ""))[:220],
         "ageMin": None, "ageMax": None,
         "posts": "", "fee": "", "documents": "",
-        "applyMethod": ("Official advertisement PDF parhen, usi me apply ka tareeqa diya hai"
-                        if is_pdf else "Online apply official website par"),
+        "applyMethod": ("Read the official advertisement PDF; the application method is given in it."
+                        if is_pdf else "Apply online on the official website."),
         "applyUrl": None if is_pdf else detail_url,
         "adPdfUrl": detail_url if is_pdf else None,
         "lastDate": last.isoformat(),
@@ -190,6 +210,11 @@ def make_job(source, title, detail_url, text, location="", is_pdf=False):
         "sourceUrl": detail_url,
         "verified": True,
     }
+    problem = validate_job(job, text)
+    if problem:
+        print(f"  REJECTED ({problem}): {title} {detail_url}")
+        return None
+    return job
 
 
 def crawl_indus(source):
@@ -210,19 +235,29 @@ def crawl_indus(source):
             print(f"  fetch failed {url}: {e}")
             continue
         body = page_text(detail)
-        bad = {"-", "key responsibilities", "jd:", "job description",
-               "responsibilities", "requirements", "qualifications"}
-        title = text.strip()
+        def field(label):
+            m = re.search(re.escape(label) + r"\s*\n(.+)", body, re.I)
+            return m.group(1).strip() if m else ""
+        bad = {"-", "key responsibilities", "jd:", "jd", "job description",
+               "responsibilities", "requirements", "qualifications", "job detail"}
+        # Official detail page structure: JOB POSITION - DEPARTMENT / EXPERIENCE / EDUCATION / LAST DATE
+        title = field("JOB POSITION - DEPARTMENT") or field("JOB POSITION")
         if len(title) < 4 or title.lower() in bad:
-            m = re.search(r"Job Description\s*\n(.+)", body)
-            title = m.group(1).strip() if m else ""
+            title = text.strip()
         if len(title) < 4 or title.lower() in bad:
             continue  # fragment title — skip, never publish junk
-        loc = ""
+        education = field("EDUCATION")
+        experience = field("EXPERIENCE")
+        loc = field("Location") or ""
         m = re.search(r"Location:\s*(.+)", body)
-        if m:
+        if m and not loc:
             loc = m.group(1).strip()
-        job = make_job(source, title, url, body, loc)
+        if not loc:
+            m = re.search(r"-\s*([A-Za-z .]+?)\s+Based\b", title)
+            if m:
+                loc = m.group(1).strip()
+        job = make_job(source, title, url, body, loc,
+                       qual_text=education, experience=experience)
         if job:
             jobs.append(job)
     return jobs
@@ -282,8 +317,11 @@ def main():
     existing = data.get("jobs", [])
 
     # drop expired
+    junk = {"jd:", "jd", "job description", "key responsibilities", "-", "job detail"}
     kept = [j for j in existing
-            if not j.get("lastDate") or j["lastDate"] >= TODAY.isoformat()]
+            if (not j.get("lastDate") or j["lastDate"] >= TODAY.isoformat())
+            and j.get("title", "").strip().lower() not in junk
+            and len(j.get("title", "").strip()) >= 4]
     print(f"existing {len(existing)}, kept after expiry {len(kept)}")
 
     by_url = {j.get("applyUrl") for j in kept if j.get("applyUrl")}
@@ -302,8 +340,16 @@ def main():
         print(f"  open postings with exact last date: {len(found)}")
         for job in found:
             key = (job["title"].lower(), job["department"].lower())
-            if job["applyUrl"] in by_url or key in by_key:
-                continue
+            # Fresh official crawl replaces the older copy of the same posting,
+            # so corrected title/qualification/area overwrite earlier mistakes.
+            kept[:] = [j for j in kept
+                       if j.get("applyUrl") != job["applyUrl"]
+                       and j.get("sourceUrl") != job["sourceUrl"]]
+            if key in by_key and job["applyUrl"] not in by_url:
+                # same title+department from a different URL: keep both only if areas differ
+                if any((j["title"].lower(), j["department"].lower()) == key
+                       and j.get("areaNote", "") == job.get("areaNote", "") for j in kept):
+                    continue
             kept.append(job)
             by_url.add(job["applyUrl"]); by_key.add(key)
             added += 1
