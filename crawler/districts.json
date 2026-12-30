@@ -152,5 +152,244 @@
    "province": "Sindh",
    "status": "expanding"
   }
- ]
+ ],
+ "sindhDistrictsWithCities": {
+  "Badin": [
+   "Badin",
+   "Tando Bago",
+   "Matli",
+   "Talhar",
+   "Golarchi (Shaheed Fazil Rahu)",
+   "Khoski",
+   "Nindo Shahar",
+   "Kadhan"
+  ],
+  "Hyderabad": [
+   "Hyderabad",
+   "Qasimabad",
+   "Latifabad",
+   "Tando Jam",
+   "Husri"
+  ],
+  "Karachi Central": [
+   "Karachi",
+   "North Nazimabad",
+   "Gulberg",
+   "Liaquatabad",
+   "New Karachi"
+  ],
+  "Karachi East": [
+   "Karachi",
+   "Gulshan-e-Iqbal",
+   "Jamshed Town",
+   "Gulistan-e-Johar"
+  ],
+  "Karachi South": [
+   "Karachi",
+   "Saddar",
+   "Lyari",
+   "Clifton",
+   "Defence (DHA)"
+  ],
+  "Karachi West": [
+   "Karachi",
+   "Orangi Town",
+   "Baldia Town",
+   "SITE Area",
+   "Manghopir"
+  ],
+  "Korangi": [
+   "Korangi",
+   "Landhi",
+   "Shah Faisal Colony",
+   "Model Colony"
+  ],
+  "Malir": [
+   "Malir",
+   "Gadap Town",
+   "Bin Qasim",
+   "Ibrahim Hyderi"
+  ],
+  "Keamari": [
+   "Keamari",
+   "Maripur",
+   "Shershah",
+   "Harbour"
+  ],
+  "Sukkur": [
+   "Sukkur",
+   "Rohri",
+   "Pano Aqil",
+   "Saleh Pat"
+  ],
+  "Larkana": [
+   "Larkana",
+   "Ratodero",
+   "Dokri",
+   "Bakrani"
+  ],
+  "Mirpurkhas": [
+   "Mirpurkhas",
+   "Digri",
+   "Jhuddo",
+   "Kot Ghulam Muhammad",
+   "Hussain Bux Mari"
+  ],
+  "Shaheed Benazirabad (Nawabshah)": [
+   "Nawabshah",
+   "Sakrand",
+   "Qazi Ahmed",
+   "Daur"
+  ],
+  "Khairpur": [
+   "Khairpur",
+   "Gambat",
+   "Ranipur",
+   "Sobhodero",
+   "Kingri",
+   "Faiz Ganj",
+   "Thari Mirwah",
+   "Nara"
+  ],
+  "Dadu": [
+   "Dadu",
+   "Mehar",
+   "Khairpur Nathan Shah",
+   "Johi"
+  ],
+  "Thatta": [
+   "Thatta",
+   "Makli",
+   "Mirpur Sakro",
+   "Keti Bandar",
+   "Gharo"
+  ],
+  "Sujawal": [
+   "Sujawal",
+   "Mirpur Bathoro",
+   "Jati",
+   "Shah Bandar",
+   "Kharo Chan"
+  ],
+  "Tando Allahyar": [
+   "Tando Allahyar",
+   "Chamber",
+   "Jhando Mari"
+  ],
+  "Tando Muhammad Khan": [
+   "Tando Muhammad Khan",
+   "Bulri Shah Karim",
+   "Tando Ghulam Hyder"
+  ],
+  "Sanghar": [
+   "Sanghar",
+   "Shahdadpur",
+   "Tando Adam",
+   "Khipro",
+   "Sinjhoro",
+   "Jam Nawaz Ali"
+  ],
+  "Umerkot": [
+   "Umerkot",
+   "Kunri",
+   "Samaro",
+   "Pithoro"
+  ],
+  "Tharparkar": [
+   "Mithi",
+   "Islamkot",
+   "Nagarparkar",
+   "Diplo",
+   "Chachro",
+   "Kaloi",
+   "Dahli"
+  ],
+  "Jacobabad": [
+   "Jacobabad",
+   "Thul",
+   "Garhi Khairo"
+  ],
+  "Shikarpur": [
+   "Shikarpur",
+   "Garhi Yasin",
+   "Khanpur",
+   "Lakhi Ghulam Shah"
+  ],
+  "Kashmore": [
+   "Kandhkot",
+   "Kashmore",
+   "Tangwani"
+  ],
+  "Ghotki": [
+   "Ghotki",
+   "Mirpur Mathelo",
+   "Daharki",
+   "Ubauro",
+   "Khangarh"
+  ],
+  "Jamshoro": [
+   "Jamshoro",
+   "Kotri",
+   "Sehwan Sharif",
+   "Manjhand",
+   "Thano Bula Khan"
+  ],
+  "Matiari": [
+   "Matiari",
+   "Hala",
+   "Saeedabad",
+   "Bhit Shah"
+  ],
+  "Qambar Shahdadkot": [
+   "Qambar",
+   "Shahdadkot",
+   "Warah",
+   "Nasirabad",
+   "Miro Khan",
+   "Sijawal Junejo"
+  ],
+  "Naushahro Feroze": [
+   "Naushahro Feroze",
+   "Moro",
+   "Kandiaro",
+   "Bhiria",
+   "Mehrabpur"
+  ]
+ },
+ "pakistanMajorCities": [
+  "Islamabad",
+  "Rawalpindi",
+  "Lahore",
+  "Faisalabad",
+  "Multan",
+  "Gujranwala",
+  "Sialkot",
+  "Bahawalpur",
+  "Sargodha",
+  "Sheikhupura",
+  "Rahim Yar Khan",
+  "Jhang",
+  "Dera Ghazi Khan",
+  "Gujrat",
+  "Sahiwal",
+  "Okara",
+  "Kasur",
+  "Peshawar",
+  "Mardan",
+  "Mingora (Swat)",
+  "Abbottabad",
+  "Kohat",
+  "Bannu",
+  "Dera Ismail Khan",
+  "Quetta",
+  "Turbat",
+  "Khuzdar",
+  "Hub",
+  "Gwadar",
+  "Muzaffarabad",
+  "Mirpur (AJK)",
+  "Gilgit",
+  "Skardu"
+ ],
+ "rule": "Every city/town listed here must be searchable in the app. Any institution announcing a job in any district must be in institutions.json and crawled daily; the health check adds missing district institutions until coverage is complete."
 }

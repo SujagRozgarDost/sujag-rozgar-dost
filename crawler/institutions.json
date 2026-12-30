@@ -792,6 +792,1356 @@
    "officialUrl": null,
    "crawl": false,
    "jobType": "private"
+  },
+  {
+   "name": "Deputy Commissioner Office Badin",
+   "type": "govt",
+   "district": "Badin",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Badin",
+   "type": "govt",
+   "district": "Badin",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Badin",
+   "type": "govt",
+   "district": "Badin",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Badin",
+   "type": "govt",
+   "district": "Badin",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Badin",
+   "type": "govt",
+   "district": "Badin",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Hyderabad",
+   "type": "govt",
+   "district": "Hyderabad",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Hyderabad",
+   "type": "govt",
+   "district": "Hyderabad",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Hyderabad",
+   "type": "govt",
+   "district": "Hyderabad",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Hyderabad",
+   "type": "govt",
+   "district": "Hyderabad",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Hyderabad",
+   "type": "govt",
+   "district": "Hyderabad",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Karachi Central",
+   "type": "govt",
+   "district": "Karachi Central",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Karachi Central",
+   "type": "govt",
+   "district": "Karachi Central",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Karachi Central",
+   "type": "govt",
+   "district": "Karachi Central",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Karachi Central",
+   "type": "govt",
+   "district": "Karachi Central",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Karachi Central",
+   "type": "govt",
+   "district": "Karachi Central",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Karachi East",
+   "type": "govt",
+   "district": "Karachi East",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Karachi East",
+   "type": "govt",
+   "district": "Karachi East",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Karachi East",
+   "type": "govt",
+   "district": "Karachi East",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Karachi East",
+   "type": "govt",
+   "district": "Karachi East",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Karachi East",
+   "type": "govt",
+   "district": "Karachi East",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Karachi South",
+   "type": "govt",
+   "district": "Karachi South",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Karachi South",
+   "type": "govt",
+   "district": "Karachi South",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Karachi South",
+   "type": "govt",
+   "district": "Karachi South",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Karachi South",
+   "type": "govt",
+   "district": "Karachi South",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Karachi South",
+   "type": "govt",
+   "district": "Karachi South",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Karachi West",
+   "type": "govt",
+   "district": "Karachi West",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Karachi West",
+   "type": "govt",
+   "district": "Karachi West",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Karachi West",
+   "type": "govt",
+   "district": "Karachi West",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Karachi West",
+   "type": "govt",
+   "district": "Karachi West",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Karachi West",
+   "type": "govt",
+   "district": "Karachi West",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Korangi",
+   "type": "govt",
+   "district": "Korangi",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Korangi",
+   "type": "govt",
+   "district": "Korangi",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Korangi",
+   "type": "govt",
+   "district": "Korangi",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Korangi",
+   "type": "govt",
+   "district": "Korangi",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Korangi",
+   "type": "govt",
+   "district": "Korangi",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Malir",
+   "type": "govt",
+   "district": "Malir",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Malir",
+   "type": "govt",
+   "district": "Malir",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Malir",
+   "type": "govt",
+   "district": "Malir",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Malir",
+   "type": "govt",
+   "district": "Malir",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Malir",
+   "type": "govt",
+   "district": "Malir",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Keamari",
+   "type": "govt",
+   "district": "Keamari",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Keamari",
+   "type": "govt",
+   "district": "Keamari",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Keamari",
+   "type": "govt",
+   "district": "Keamari",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Keamari",
+   "type": "govt",
+   "district": "Keamari",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Keamari",
+   "type": "govt",
+   "district": "Keamari",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Sukkur",
+   "type": "govt",
+   "district": "Sukkur",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Sukkur",
+   "type": "govt",
+   "district": "Sukkur",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Sukkur",
+   "type": "govt",
+   "district": "Sukkur",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Sukkur",
+   "type": "govt",
+   "district": "Sukkur",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Sukkur",
+   "type": "govt",
+   "district": "Sukkur",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Larkana",
+   "type": "govt",
+   "district": "Larkana",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Larkana",
+   "type": "govt",
+   "district": "Larkana",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Larkana",
+   "type": "govt",
+   "district": "Larkana",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Larkana",
+   "type": "govt",
+   "district": "Larkana",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Larkana",
+   "type": "govt",
+   "district": "Larkana",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Mirpurkhas",
+   "type": "govt",
+   "district": "Mirpurkhas",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Mirpurkhas",
+   "type": "govt",
+   "district": "Mirpurkhas",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Mirpurkhas",
+   "type": "govt",
+   "district": "Mirpurkhas",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Mirpurkhas",
+   "type": "govt",
+   "district": "Mirpurkhas",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Mirpurkhas",
+   "type": "govt",
+   "district": "Mirpurkhas",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Shaheed Benazirabad (Nawabshah)",
+   "type": "govt",
+   "district": "Shaheed Benazirabad (Nawabshah)",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Shaheed Benazirabad (Nawabshah)",
+   "type": "govt",
+   "district": "Shaheed Benazirabad (Nawabshah)",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Shaheed Benazirabad (Nawabshah)",
+   "type": "govt",
+   "district": "Shaheed Benazirabad (Nawabshah)",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Shaheed Benazirabad (Nawabshah)",
+   "type": "govt",
+   "district": "Shaheed Benazirabad (Nawabshah)",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Shaheed Benazirabad (Nawabshah)",
+   "type": "govt",
+   "district": "Shaheed Benazirabad (Nawabshah)",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Khairpur",
+   "type": "govt",
+   "district": "Khairpur",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Khairpur",
+   "type": "govt",
+   "district": "Khairpur",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Khairpur",
+   "type": "govt",
+   "district": "Khairpur",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Khairpur",
+   "type": "govt",
+   "district": "Khairpur",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Khairpur",
+   "type": "govt",
+   "district": "Khairpur",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Dadu",
+   "type": "govt",
+   "district": "Dadu",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Dadu",
+   "type": "govt",
+   "district": "Dadu",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Dadu",
+   "type": "govt",
+   "district": "Dadu",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Dadu",
+   "type": "govt",
+   "district": "Dadu",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Dadu",
+   "type": "govt",
+   "district": "Dadu",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Thatta",
+   "type": "govt",
+   "district": "Thatta",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Thatta",
+   "type": "govt",
+   "district": "Thatta",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Thatta",
+   "type": "govt",
+   "district": "Thatta",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Thatta",
+   "type": "govt",
+   "district": "Thatta",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Thatta",
+   "type": "govt",
+   "district": "Thatta",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Sujawal",
+   "type": "govt",
+   "district": "Sujawal",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Sujawal",
+   "type": "govt",
+   "district": "Sujawal",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Sujawal",
+   "type": "govt",
+   "district": "Sujawal",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Sujawal",
+   "type": "govt",
+   "district": "Sujawal",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Sujawal",
+   "type": "govt",
+   "district": "Sujawal",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Tando Allahyar",
+   "type": "govt",
+   "district": "Tando Allahyar",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Tando Allahyar",
+   "type": "govt",
+   "district": "Tando Allahyar",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Tando Allahyar",
+   "type": "govt",
+   "district": "Tando Allahyar",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Tando Allahyar",
+   "type": "govt",
+   "district": "Tando Allahyar",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Tando Allahyar",
+   "type": "govt",
+   "district": "Tando Allahyar",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Tando Muhammad Khan",
+   "type": "govt",
+   "district": "Tando Muhammad Khan",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Tando Muhammad Khan",
+   "type": "govt",
+   "district": "Tando Muhammad Khan",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Tando Muhammad Khan",
+   "type": "govt",
+   "district": "Tando Muhammad Khan",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Tando Muhammad Khan",
+   "type": "govt",
+   "district": "Tando Muhammad Khan",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Tando Muhammad Khan",
+   "type": "govt",
+   "district": "Tando Muhammad Khan",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Sanghar",
+   "type": "govt",
+   "district": "Sanghar",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Sanghar",
+   "type": "govt",
+   "district": "Sanghar",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Sanghar",
+   "type": "govt",
+   "district": "Sanghar",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Sanghar",
+   "type": "govt",
+   "district": "Sanghar",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Sanghar",
+   "type": "govt",
+   "district": "Sanghar",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Umerkot",
+   "type": "govt",
+   "district": "Umerkot",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Umerkot",
+   "type": "govt",
+   "district": "Umerkot",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Umerkot",
+   "type": "govt",
+   "district": "Umerkot",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Umerkot",
+   "type": "govt",
+   "district": "Umerkot",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Umerkot",
+   "type": "govt",
+   "district": "Umerkot",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Tharparkar",
+   "type": "govt",
+   "district": "Tharparkar",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Tharparkar",
+   "type": "govt",
+   "district": "Tharparkar",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Tharparkar",
+   "type": "govt",
+   "district": "Tharparkar",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Tharparkar",
+   "type": "govt",
+   "district": "Tharparkar",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Tharparkar",
+   "type": "govt",
+   "district": "Tharparkar",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Jacobabad",
+   "type": "govt",
+   "district": "Jacobabad",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Jacobabad",
+   "type": "govt",
+   "district": "Jacobabad",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Jacobabad",
+   "type": "govt",
+   "district": "Jacobabad",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Jacobabad",
+   "type": "govt",
+   "district": "Jacobabad",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Jacobabad",
+   "type": "govt",
+   "district": "Jacobabad",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Shikarpur",
+   "type": "govt",
+   "district": "Shikarpur",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Shikarpur",
+   "type": "govt",
+   "district": "Shikarpur",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Shikarpur",
+   "type": "govt",
+   "district": "Shikarpur",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Shikarpur",
+   "type": "govt",
+   "district": "Shikarpur",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Shikarpur",
+   "type": "govt",
+   "district": "Shikarpur",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Kashmore",
+   "type": "govt",
+   "district": "Kashmore",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Kashmore",
+   "type": "govt",
+   "district": "Kashmore",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Kashmore",
+   "type": "govt",
+   "district": "Kashmore",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Kashmore",
+   "type": "govt",
+   "district": "Kashmore",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Kashmore",
+   "type": "govt",
+   "district": "Kashmore",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Ghotki",
+   "type": "govt",
+   "district": "Ghotki",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Ghotki",
+   "type": "govt",
+   "district": "Ghotki",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Ghotki",
+   "type": "govt",
+   "district": "Ghotki",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Ghotki",
+   "type": "govt",
+   "district": "Ghotki",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Ghotki",
+   "type": "govt",
+   "district": "Ghotki",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Jamshoro",
+   "type": "govt",
+   "district": "Jamshoro",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Jamshoro",
+   "type": "govt",
+   "district": "Jamshoro",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Jamshoro",
+   "type": "govt",
+   "district": "Jamshoro",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Jamshoro",
+   "type": "govt",
+   "district": "Jamshoro",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Jamshoro",
+   "type": "govt",
+   "district": "Jamshoro",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Matiari",
+   "type": "govt",
+   "district": "Matiari",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Matiari",
+   "type": "govt",
+   "district": "Matiari",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Matiari",
+   "type": "govt",
+   "district": "Matiari",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Matiari",
+   "type": "govt",
+   "district": "Matiari",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Matiari",
+   "type": "govt",
+   "district": "Matiari",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Qambar Shahdadkot",
+   "type": "govt",
+   "district": "Qambar Shahdadkot",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Qambar Shahdadkot",
+   "type": "govt",
+   "district": "Qambar Shahdadkot",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Qambar Shahdadkot",
+   "type": "govt",
+   "district": "Qambar Shahdadkot",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Qambar Shahdadkot",
+   "type": "govt",
+   "district": "Qambar Shahdadkot",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Qambar Shahdadkot",
+   "type": "govt",
+   "district": "Qambar Shahdadkot",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Deputy Commissioner Office Naushahro Feroze",
+   "type": "govt",
+   "district": "Naushahro Feroze",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Health Office / DHO Naushahro Feroze",
+   "type": "govt",
+   "district": "Naushahro Feroze",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Education Office Naushahro Feroze",
+   "type": "govt",
+   "district": "Naushahro Feroze",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Municipal Committee / Town Committee Naushahro Feroze",
+   "type": "govt",
+   "district": "Naushahro Feroze",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "District Police Office Naushahro Feroze",
+   "type": "govt",
+   "district": "Naushahro Feroze",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
   }
  ]
 }
