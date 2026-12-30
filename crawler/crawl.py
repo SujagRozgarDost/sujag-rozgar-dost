@@ -240,8 +240,22 @@ def crawl_indus(source):
             continue
         body = page_text(detail)
         def field(label):
-            m = re.search(re.escape(label) + r"\s*\n(.+)", body, re.I)
-            return m.group(1).strip() if m else ""
+            # Join every line of the section until the next known label,
+            # because Indus splits e.g. "Medical Officer / - / Pediatric
+            # Emergency Medicine" across three lines.
+            labels = ["job position - department", "job position", "experience",
+                      "education", "last date", "job description", "location"]
+            lines = body.splitlines()
+            for i, ln in enumerate(lines):
+                if ln.strip().lower() == label.lower():
+                    parts = []
+                    for nxt in lines[i + 1:]:
+                        if nxt.strip().lower() in labels:
+                            break
+                        if nxt.strip() and nxt.strip() != "-":
+                            parts.append(nxt.strip())
+                    return " - ".join(parts) if label.lower().startswith("job position") else " ".join(parts)
+            return ""
         bad = {"-", "key responsibilities", "jd:", "jd", "job description",
                "responsibilities", "requirements", "qualifications", "job detail"}
         # Official detail page structure: JOB POSITION - DEPARTMENT / EXPERIENCE / EDUCATION / LAST DATE
@@ -252,7 +266,7 @@ def crawl_indus(source):
             continue  # fragment title — skip, never publish junk
         education = field("EDUCATION")
         experience = field("EXPERIENCE")
-        loc = field("Location") or ""
+        loc = field("Location") or field("Campus") or field("City") or ""
         m = re.search(r"Location:\s*(.+)", body)
         if m and not loc:
             loc = m.group(1).strip()
