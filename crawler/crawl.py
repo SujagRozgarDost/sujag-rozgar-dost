@@ -135,8 +135,24 @@ def guess_qualification(text):
     return "Bachelor"
 
 
+def _load_city_map():
+    try:
+        d = json.loads((ROOT / "crawler" / "cities.json").read_text())
+        pairs = []
+        for prov, names in d["cities"].items():
+            for n in names:
+                pairs.append((n.lower(), prov))
+        return sorted(pairs, key=lambda x: -len(x[0]))
+    except Exception:
+        return []
+
+CITY_PROVINCE = _load_city_map()
+
 def area_from_location(location, default):
     loc = (location or "").lower()
+    for city, prov in CITY_PROVINCE:
+        if re.search(r"\b" + re.escape(city) + r"\b", loc):
+            return prov
     sindh = ["karachi", "hyderabad", "badin", "sukkur", "larkana", "mirpurkhas",
              "nawabshah", "thatta", "sujawal", "tando", "dadu", "khairpur",
              "jacobabad", "shikarpur", "sanghar", "umerkot", "tharparkar", "ghotki"]
@@ -198,7 +214,7 @@ def make_job(source, title, detail_url, text, location="", is_pdf=False, qual_te
         "title": title.strip()[:160],
         "department": source["name"],
         "jobType": source["jobType"],
-        "areaScope": area_from_location(location, source.get("areaScope", "Pakistan")),
+        "areaScope": area_from_location((location + " " + title), source.get("areaScope", "Pakistan")),
         "areaNote": location.strip()[:160],
         "minQualification": guess_qualification(qual_text or text),
         "qualificationNote": (qual_text + ((" · Experience: " + experience) if experience else ""))[:220],
