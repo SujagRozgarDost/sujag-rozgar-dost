@@ -1,6 +1,6 @@
 # Sujag Rozgar Dost
 
-**Pakistan government and private job alerts — sarkari naukri ki khabar, waqt par, bina CNIC, bina jhanjhat.**
+**Pakistan government and private job alerts — on time, no CNIC, no hassle.**
 
 A free, open-source PWA that shows government and private jobs from all over
 Pakistan (federal + all provinces), matched to your qualification and area.
@@ -32,3 +32,18 @@ Open `index.html` through any static server, e.g. `python3 -m http.server`.
 
 ## License
 MIT — free for everyone.
+
+## Self-running crawler (official sources only)
+GitHub Actions crawls official employer/commission websites twice daily
+(9 AM and 7 PM PKT): Indus Hospital portal, PPHI, National Job Portal, FPSC,
+SPSC, PPSC, KPPSC, BPSC, STS, NTS, ETEA, universities, hospitals, banks,
+NGOs and the institutions database (`crawler/institutions.json` — government,
+semi-government and private employers, district by district, all Sindh
+cities covered in `crawler/districts.json`). Third-party job blogs are never
+used, not even for discovery. A job enters only with an exact last date read
+from the official page; expired jobs are removed automatically.
+
+## Stores
+Free distribution: GitHub Pages (live PWA), GitHub Releases (APK),
+F-Droid and Amazon Appstore (in preparation — see `playstore/` and
+`fastlane/`). Privacy policy: privacy.html.
