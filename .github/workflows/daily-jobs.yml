@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Crawl official sources and update jobs.json
-        run: python3 crawler/crawl.py
+        run: pip install --quiet pypdf && python3 crawler/crawl.py
       - name: Commit updated jobs
         run: |
           git config user.name "Sujag Rozgar Dost Bot"
