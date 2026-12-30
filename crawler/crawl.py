@@ -173,6 +173,10 @@ def validate_job(job, body=""):
         return f"junk title {title!r}"
     if title.endswith(":"):
         return f"fragment title {title!r}"
+    if len(title) > 100:
+        return "title too long (description sentence, not a post name)"
+    if title.endswith(".") and len(title) > 55:
+        return "title is a description sentence, not a post name"
     if not job.get("lastDate"):
         return "no exact last date"
     if not (job.get("applyUrl") or job.get("adPdfUrl")):
@@ -321,7 +325,10 @@ def main():
     kept = [j for j in existing
             if (not j.get("lastDate") or j["lastDate"] >= TODAY.isoformat())
             and j.get("title", "").strip().lower() not in junk
-            and len(j.get("title", "").strip()) >= 4]
+            and len(j.get("title", "").strip()) >= 4
+            and len(j.get("title", "").strip()) <= 100
+            and not (j.get("title", "").strip().endswith(".")
+                     and len(j.get("title", "").strip()) > 55)]
     print(f"existing {len(existing)}, kept after expiry {len(kept)}")
 
     by_url = {j.get("applyUrl") for j in kept if j.get("applyUrl")}
