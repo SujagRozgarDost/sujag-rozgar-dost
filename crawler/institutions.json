@@ -1,0 +1,797 @@
+{
+ "comment": "Institutions database — govt, semi-govt and private employers that post jobs online, district by district. Daily crawl covers every entry with crawl=true (official URL verified). Entries without a verified official careers URL stay registered; the daily health check verifies their official URL and switches crawl on. Official sources only.",
+ "institutions": [
+  {
+   "name": "DHQ Hospital Badin / District Health Office",
+   "type": "govt",
+   "district": "Badin",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "DHQ Hospital Hyderabad / District Health Office",
+   "type": "govt",
+   "district": "Hyderabad",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "DHQ Hospital Sukkur / District Health Office",
+   "type": "govt",
+   "district": "Sukkur",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "DHQ Hospital Larkana / District Health Office",
+   "type": "govt",
+   "district": "Larkana",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "DHQ Hospital Mirpurkhas / District Health Office",
+   "type": "govt",
+   "district": "Mirpurkhas",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "DHQ Hospital Shaheed Benazirabad (Nawabshah) / District Health Office",
+   "type": "govt",
+   "district": "Shaheed Benazirabad (Nawabshah)",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "DHQ Hospital Khairpur / District Health Office",
+   "type": "govt",
+   "district": "Khairpur",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "DHQ Hospital Dadu / District Health Office",
+   "type": "govt",
+   "district": "Dadu",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "DHQ Hospital Thatta / District Health Office",
+   "type": "govt",
+   "district": "Thatta",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "DHQ Hospital Sujawal / District Health Office",
+   "type": "govt",
+   "district": "Sujawal",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "DHQ Hospital Tando Allahyar / District Health Office",
+   "type": "govt",
+   "district": "Tando Allahyar",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "DHQ Hospital Sanghar / District Health Office",
+   "type": "govt",
+   "district": "Sanghar",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "DHQ Hospital Umerkot / District Health Office",
+   "type": "govt",
+   "district": "Umerkot",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "DHQ Hospital Tharparkar / District Health Office",
+   "type": "govt",
+   "district": "Tharparkar",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "DHQ Hospital Jacobabad / District Health Office",
+   "type": "govt",
+   "district": "Jacobabad",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "DHQ Hospital Shikarpur / District Health Office",
+   "type": "govt",
+   "district": "Shikarpur",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "DHQ Hospital Ghotki / District Health Office",
+   "type": "govt",
+   "district": "Ghotki",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "DHQ Hospital Jamshoro / District Health Office",
+   "type": "govt",
+   "district": "Jamshoro",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "DHQ Hospital Matiari / District Health Office",
+   "type": "govt",
+   "district": "Matiari",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Indus Hospital & Health Network (Badin, Karachi, Tharparkar, Sujawal campuses)",
+   "type": "private",
+   "district": "Badin",
+   "areaScope": "Sindh",
+   "officialUrl": "https://jobportal.tih.org.pk/",
+   "crawl": true,
+   "jobType": "private"
+  },
+  {
+   "name": "PPHI Sindh (all districts)",
+   "type": "semi-govt",
+   "district": "All Sindh",
+   "areaScope": "Sindh",
+   "officialUrl": "https://pphisindh.org/careers/current_jobs.php",
+   "crawl": true,
+   "jobType": "govt"
+  },
+  {
+   "name": "SIUT Karachi",
+   "type": "private",
+   "district": "Karachi South",
+   "areaScope": "Sindh",
+   "officialUrl": "https://siut.org/careers/",
+   "crawl": true,
+   "jobType": "private"
+  },
+  {
+   "name": "Aga Khan University Hospital Karachi",
+   "type": "private",
+   "district": "Karachi East",
+   "areaScope": "Sindh",
+   "officialUrl": "https://www.aku.edu/careers/Pages/home.aspx",
+   "crawl": true,
+   "jobType": "private"
+  },
+  {
+   "name": "Liaquat University Hospital Hyderabad/Jamshoro",
+   "type": "govt",
+   "district": "Hyderabad",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Civil Hospital Karachi (CHK)",
+   "type": "govt",
+   "district": "Karachi South",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Jinnah Postgraduate Medical Centre Karachi",
+   "type": "govt",
+   "district": "Karachi South",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "National Institute of Child Health Karachi",
+   "type": "govt",
+   "district": "Karachi South",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Gambat Institute of Medical Sciences",
+   "type": "govt",
+   "district": "Khairpur",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "University of Sindh Jamshoro",
+   "type": "govt",
+   "district": "Jamshoro",
+   "areaScope": "Sindh",
+   "officialUrl": "https://usindh.edu.pk/",
+   "crawl": true,
+   "jobType": "govt"
+  },
+  {
+   "name": "Mehran University of Engineering & Technology",
+   "type": "govt",
+   "district": "Jamshoro",
+   "areaScope": "Sindh",
+   "officialUrl": "https://www.muet.edu.pk/",
+   "crawl": true,
+   "jobType": "govt"
+  },
+  {
+   "name": "LUMHS Jamshoro",
+   "type": "govt",
+   "district": "Jamshoro",
+   "areaScope": "Sindh",
+   "officialUrl": "https://www.lumhs.edu.pk/",
+   "crawl": true,
+   "jobType": "govt"
+  },
+  {
+   "name": "SMBBMU Larkana",
+   "type": "govt",
+   "district": "Larkana",
+   "areaScope": "Sindh",
+   "officialUrl": "https://www.smbbmu.edu.pk/",
+   "crawl": true,
+   "jobType": "govt"
+  },
+  {
+   "name": "Shah Abdul Latif University",
+   "type": "govt",
+   "district": "Khairpur",
+   "areaScope": "Sindh",
+   "officialUrl": "https://salu.edu.pk/",
+   "crawl": true,
+   "jobType": "govt"
+  },
+  {
+   "name": "Sukkur IBA University",
+   "type": "govt",
+   "district": "Sukkur",
+   "areaScope": "Sindh",
+   "officialUrl": "https://www.iba-suk.edu.pk/",
+   "crawl": true,
+   "jobType": "govt"
+  },
+  {
+   "name": "University of Karachi",
+   "type": "govt",
+   "district": "Karachi East",
+   "areaScope": "Sindh",
+   "officialUrl": "https://uok.edu.pk/",
+   "crawl": true,
+   "jobType": "govt"
+  },
+  {
+   "name": "NED University Karachi",
+   "type": "govt",
+   "district": "Karachi East",
+   "areaScope": "Sindh",
+   "officialUrl": "https://www.neduet.edu.pk/",
+   "crawl": true,
+   "jobType": "govt"
+  },
+  {
+   "name": "Dow University of Health Sciences Karachi",
+   "type": "govt",
+   "district": "Karachi South",
+   "areaScope": "Sindh",
+   "officialUrl": "https://www.duhs.edu.pk/",
+   "crawl": true,
+   "jobType": "govt"
+  },
+  {
+   "name": "Sindh Agriculture University Tando Jam",
+   "type": "govt",
+   "district": "Hyderabad",
+   "areaScope": "Sindh",
+   "officialUrl": "https://sau.edu.pk/",
+   "crawl": true,
+   "jobType": "govt"
+  },
+  {
+   "name": "Benazir Bhutto Shaheed University Lyari",
+   "type": "govt",
+   "district": "Karachi South",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "BISE Hyderabad",
+   "type": "govt",
+   "district": "Hyderabad",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "BISE Sukkur",
+   "type": "govt",
+   "district": "Sukkur",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "BISE Larkana",
+   "type": "govt",
+   "district": "Larkana",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "BISE Mirpurkhas",
+   "type": "govt",
+   "district": "Mirpurkhas",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "BISE Karachi",
+   "type": "govt",
+   "district": "Karachi Central",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "HESCO (Hyderabad Electric)",
+   "type": "semi-govt",
+   "district": "Hyderabad",
+   "areaScope": "Sindh",
+   "officialUrl": "https://hesco.gov.pk/",
+   "crawl": true,
+   "jobType": "govt"
+  },
+  {
+   "name": "SEPCO (Sukkur Electric)",
+   "type": "semi-govt",
+   "district": "Sukkur",
+   "areaScope": "Sindh",
+   "officialUrl": "https://sepco.com.pk/",
+   "crawl": true,
+   "jobType": "govt"
+  },
+  {
+   "name": "K-Electric",
+   "type": "semi-govt",
+   "district": "Karachi South",
+   "areaScope": "Sindh",
+   "officialUrl": "https://www.ke.com.pk/careers/",
+   "crawl": true,
+   "jobType": "govt"
+  },
+  {
+   "name": "Sui Southern Gas Company",
+   "type": "semi-govt",
+   "district": "Karachi South",
+   "areaScope": "Sindh",
+   "officialUrl": "https://www.ssgc.com.pk/",
+   "crawl": true,
+   "jobType": "govt"
+  },
+  {
+   "name": "Pakistan Railways (Karachi/Sukkur divisions)",
+   "type": "semi-govt",
+   "district": "Karachi South",
+   "areaScope": "Sindh",
+   "officialUrl": "https://www.pakrail.gov.pk/",
+   "crawl": true,
+   "jobType": "govt"
+  },
+  {
+   "name": "NADRA",
+   "type": "semi-govt",
+   "district": "All Pakistan",
+   "areaScope": "Sindh",
+   "officialUrl": "https://www.nadra.gov.pk/careers/",
+   "crawl": true,
+   "jobType": "govt"
+  },
+  {
+   "name": "Election Commission of Pakistan",
+   "type": "semi-govt",
+   "district": "All Pakistan",
+   "areaScope": "Sindh",
+   "officialUrl": "https://ecp.gov.pk/",
+   "crawl": true,
+   "jobType": "govt"
+  },
+  {
+   "name": "Sindh Police",
+   "type": "semi-govt",
+   "district": "All Sindh",
+   "areaScope": "Sindh",
+   "officialUrl": "https://sindhpolice.gov.pk/",
+   "crawl": true,
+   "jobType": "govt"
+  },
+  {
+   "name": "Sindh Education & Literacy Department",
+   "type": "semi-govt",
+   "district": "All Sindh",
+   "areaScope": "Sindh",
+   "officialUrl": "https://www.sindheducation.gov.pk/",
+   "crawl": true,
+   "jobType": "govt"
+  },
+  {
+   "name": "Sindh Health Department",
+   "type": "semi-govt",
+   "district": "All Sindh",
+   "areaScope": "Sindh",
+   "officialUrl": "https://health.sindh.gov.pk/",
+   "crawl": true,
+   "jobType": "govt"
+  },
+  {
+   "name": "Sindh Local Government Department",
+   "type": "semi-govt",
+   "district": "All Sindh",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Karachi Water & Sewerage Corporation",
+   "type": "semi-govt",
+   "district": "Karachi Central",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Sindh Solid Waste Management Board",
+   "type": "semi-govt",
+   "district": "Karachi Central",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Pakistan Steel Mills",
+   "type": "semi-govt",
+   "district": "Karachi East",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Port Qasim Authority",
+   "type": "semi-govt",
+   "district": "Karachi East",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Karachi Port Trust",
+   "type": "semi-govt",
+   "district": "Karachi South",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "govt"
+  },
+  {
+   "name": "Meezan Bank",
+   "type": "private",
+   "district": "All Pakistan",
+   "areaScope": "Sindh",
+   "officialUrl": "https://www.meezanbank.com/careers/",
+   "crawl": true,
+   "jobType": "private"
+  },
+  {
+   "name": "HBL",
+   "type": "private",
+   "district": "All Pakistan",
+   "areaScope": "Sindh",
+   "officialUrl": "https://www.hblpeople.com/",
+   "crawl": true,
+   "jobType": "private"
+  },
+  {
+   "name": "UBL",
+   "type": "private",
+   "district": "All Pakistan",
+   "areaScope": "Sindh",
+   "officialUrl": "https://www.ubldigital.com/careers",
+   "crawl": true,
+   "jobType": "private"
+  },
+  {
+   "name": "MCB Bank",
+   "type": "private",
+   "district": "All Pakistan",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "private"
+  },
+  {
+   "name": "Bank Alfalah",
+   "type": "private",
+   "district": "All Pakistan",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "private"
+  },
+  {
+   "name": "Sindh Bank",
+   "type": "private",
+   "district": "All Sindh",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "private"
+  },
+  {
+   "name": "Khushhali Microfinance Bank",
+   "type": "private",
+   "district": "All Pakistan",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "private"
+  },
+  {
+   "name": "Halan Microfinance Bank",
+   "type": "private",
+   "district": "Badin",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "private"
+  },
+  {
+   "name": "HANDS Pakistan (NGO)",
+   "type": "private",
+   "district": "All Sindh",
+   "areaScope": "Sindh",
+   "officialUrl": "https://hands.org.pk/",
+   "crawl": true,
+   "jobType": "private"
+  },
+  {
+   "name": "SRSO Sindh Rural Support Organization",
+   "type": "private",
+   "district": "Sukkur",
+   "areaScope": "Sindh",
+   "officialUrl": "https://srso.org.pk/",
+   "crawl": true,
+   "jobType": "private"
+  },
+  {
+   "name": "TRDP Thardeep Rural Development Programme",
+   "type": "private",
+   "district": "Tharparkar",
+   "areaScope": "Sindh",
+   "officialUrl": "https://thardeep.org/",
+   "crawl": true,
+   "jobType": "private"
+  },
+  {
+   "name": "SAFWCO",
+   "type": "private",
+   "district": "Hyderabad",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "private"
+  },
+  {
+   "name": "Engro Fertilizers Daharki",
+   "type": "private",
+   "district": "Ghotki",
+   "areaScope": "Sindh",
+   "officialUrl": "https://www.engro.com/careers/",
+   "crawl": true,
+   "jobType": "private"
+  },
+  {
+   "name": "Fauji Fertilizer Mirpur Mathelo",
+   "type": "private",
+   "district": "Ghotki",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "private"
+  },
+  {
+   "name": "Lucky Cement",
+   "type": "private",
+   "district": "Karachi West",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "private"
+  },
+  {
+   "name": "Pakistan Cables / Philips industries Karachi",
+   "type": "private",
+   "district": "Karachi West",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "private"
+  },
+  {
+   "name": "Sugar mills of Badin district",
+   "type": "private",
+   "district": "Badin",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "private"
+  },
+  {
+   "name": "Sugar mills of Tando Allahyar district",
+   "type": "private",
+   "district": "Tando Allahyar",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "private"
+  },
+  {
+   "name": "Sugar mills of Mirpurkhas district",
+   "type": "private",
+   "district": "Mirpurkhas",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "private"
+  },
+  {
+   "name": "Sugar mills of Sanghar district",
+   "type": "private",
+   "district": "Sanghar",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "private"
+  },
+  {
+   "name": "Sugar mills of Shaheed Benazirabad (Nawabshah) district",
+   "type": "private",
+   "district": "Shaheed Benazirabad (Nawabshah)",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "private"
+  },
+  {
+   "name": "Sugar mills of Khairpur district",
+   "type": "private",
+   "district": "Khairpur",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "private"
+  },
+  {
+   "name": "Sugar mills of Ghotki district",
+   "type": "private",
+   "district": "Ghotki",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "private"
+  },
+  {
+   "name": "Sugar mills of Dadu district",
+   "type": "private",
+   "district": "Dadu",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "private"
+  },
+  {
+   "name": "Sugar mills of Thatta district",
+   "type": "private",
+   "district": "Thatta",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "private"
+  },
+  {
+   "name": "Sugar mills of Sujawal district",
+   "type": "private",
+   "district": "Sujawal",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "private"
+  },
+  {
+   "name": "Sugar mills of Matiari district",
+   "type": "private",
+   "district": "Matiari",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "private"
+  },
+  {
+   "name": "Sugar mills of Hyderabad district",
+   "type": "private",
+   "district": "Hyderabad",
+   "areaScope": "Sindh",
+   "officialUrl": null,
+   "crawl": false,
+   "jobType": "private"
+  }
+ ]
+}

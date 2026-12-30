@@ -195,10 +195,14 @@ def crawl_indus(source):
             print(f"  fetch failed {url}: {e}")
             continue
         body = page_text(detail)
-        title = text if len(text) > 3 else ""
-        if not title:
+        bad = {"-", "key responsibilities", "jd:", "job description",
+               "responsibilities", "requirements", "qualifications"}
+        title = text.strip()
+        if len(title) < 4 or title.lower() in bad:
             m = re.search(r"Job Description\s*\n(.+)", body)
-            title = m.group(1).strip() if m else "Indus Hospital vacancy"
+            title = m.group(1).strip() if m else ""
+        if len(title) < 4 or title.lower() in bad:
+            continue  # fragment title — skip, never publish junk
         loc = ""
         m = re.search(r"Location:\s*(.+)", body)
         if m:
@@ -247,6 +251,15 @@ CRAWLERS = {"indus_portal": crawl_indus, "generic_links": crawl_generic}
 
 def main():
     sources = json.loads(SOURCES.read_text())["sources"]
+    inst_file = ROOT / "crawler" / "institutions.json"
+    if inst_file.exists():
+        known = {s["url"] for s in sources}
+        for inst in json.loads(inst_file.read_text())["institutions"]:
+            if inst.get("crawl") and inst.get("officialUrl") and inst["officialUrl"] not in known:
+                sources.append({"name": inst["name"], "type": "generic_links",
+                                "url": inst["officialUrl"], "jobType": inst["jobType"],
+                                "areaScope": inst.get("areaScope", "Pakistan")})
+                known.add(inst["officialUrl"])
     data = json.loads(JOBS.read_text()) if JOBS.exists() else {"jobs": []}
     existing = data.get("jobs", [])
 
