@@ -158,7 +158,7 @@ $("p-save").onclick=()=>{
 ["c-name","c-city","c-qual","c-skills","c-exp","c-phone","c-email"].forEach(id=>$(id).oninput=renderCV);
 $("cv-copy").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText($("cv-preview").innerText);
 $("cv-print").onclick=()=>window.print();
-$("notif-enable").onclick=async()=>{if("Notification" in window)await Notification.requestPermission();render();notifyMatched(true);subscribePush();if(window.OneSignalDeferred)OneSignalDeferred.push(async function(OS){try{await OS.Notifications.requestPermission();$("notif-status").textContent="Notification: "+Notification.permission+" · Push: "+(OS.User.PushSubscription.optedIn?"registered ✓":"not subscribed")}catch(e){$("notif-status").textContent="Push failed: "+e.message}});subscribeFirebasePush().then(ok=>{$("notif-status").textContent="Notification: "+Notification.permission+" · Push: "+(ok?"registered ✓":"failed: "+(window.__pushErr||"unknown"))})};
+$("notif-enable").onclick=async()=>{if("Notification" in window)await Notification.requestPermission();render();notifyMatched(true);subscribePush();if(window.OneSignalDeferred)OneSignalDeferred.push(async function(OS){try{await OS.Notifications.requestPermission();$("notif-status").textContent="Notification: "+Notification.permission+" · Push: "+(OS.User.PushSubscription.optedIn?"registered ✓":"not subscribed")}catch(e){$("notif-status").textContent="Push failed: "+e.message}});Promise.resolve(false).then(ok=>{$("notif-status").textContent="Notification: "+Notification.permission+" · Push: "+(ok?"registered ✓":"failed: "+(window.__pushErr||"unknown"))})};
 $("notif-test").onclick=async()=>{
   if(!("Notification" in window))return;
   if(Notification.permission!=="granted")await Notification.requestPermission();
@@ -178,7 +178,7 @@ if(profile){$("p-name").value=profile.name||"";$("p-qual").value=profile.qualifi
 try{const cv=JSON.parse(localStorage.getItem("srd-cv")||"{}");
   Object.keys(cv).forEach(id=>{if($(id))$(id).value=cv[id]});}catch(e){}
 fetch("jobs.json").then(r=>r.json()).then(d=>{jobs=d.jobs||[];updated=d.updated||"";render();notifyMatched()}).catch(()=>render());
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").then(async r=>{
+if("serviceWorker" in navigator)navigator.serviceWorker.register("OneSignalSDKWorker.js").then(async r=>{
   try{
     const st=await navigator.permissions.query({name:"periodic-background-sync"});
     if(st.state==="granted"&&r.periodicSync)
