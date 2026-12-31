@@ -1,0 +1,17 @@
+name: Daily push notification
+on:
+  schedule:
+    - cron: "0 4 * * *"   # 9 AM PKT
+    - cron: "0 14 * * *"  # 7 PM PKT
+  workflow_dispatch:
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install google-auth
+      - run: python push/send_push.py
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
