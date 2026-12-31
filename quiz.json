@@ -1,0 +1,13 @@
+{"note":"Original practice questions written for Sujag Rozgar Dost. Not copied past papers.",
+"categories":[
+ {"id":"pst-jest","name":"PST / JEST Teacher","questions":[
+  {"q":"Which is the correct plural of 'child'?","options":["Childs","Children","Childes","Childrens"],"answer":1,"explain":"Children is the irregular plural of child."},
+  {"q":"5 + 7 x 2 = ?","options":["24","19","17","14"],"answer":1,"explain":"Multiply first: 7x2=14, then 5+14=19."},
+  {"q":"Pakistan ka pehla Governor General kon tha?","options":["Liaquat Ali Khan","Quaid-e-Azam Muhammad Ali Jinnah","Ayub Khan","Iskander Mirza"],"answer":1,"explain":"Quaid-e-Azam Pakistan ke pehle Governor General the."}]},
+ {"id":"police-constable","name":"Police Constable","questions":[
+  {"q":"FIR ka full form kya hai?","options":["First Information Report","Final Inquiry Report","First Investigation Record","Formal Information Report"],"answer":0,"explain":"FIR = First Information Report."},
+  {"q":"Sindh ka darul hukumat konsa sheher hai?","options":["Hyderabad","Sukkur","Karachi","Larkana"],"answer":2,"explain":"Karachi Sindh ka darul hukumat hai."}]},
+ {"id":"junior-clerk","name":"Junior Clerk","questions":[
+  {"q":"MS Excel me sum ka formula konsa hai?","options":["=SUM(A1:A5)","SUM(A1-A5)","=ADD(A1:A5)","=TOTAL(A1:A5)"],"answer":0,"explain":"=SUM(A1:A5) sahi formula hai."},
+  {"q":"Choose the correct spelling:","options":["Goverment","Government","Governmeant","Governmant"],"answer":1,"explain":"Government sahi spelling hai."}]}
+]}
