@@ -1,0 +1,15 @@
+{
+  "note": "Official result/interview pages watched daily. A result alert is sent only when the post name the user applied for appears on the official page.",
+  "sources": [
+    {"name":"SPSC Sindh","url":"https://spsc.gov.pk/","match":"post name in applied jobs"},
+    {"name":"STS Sukkur IBA","url":"https://apply.sts.net.pk/","match":"post name in applied jobs"},
+    {"name":"FPSC","url":"https://www.fpsc.gov.pk/","match":"post name in applied jobs"},
+    {"name":"PPSC Punjab","url":"https://www.ppsc.gop.pk/","match":"post name in applied jobs"},
+    {"name":"KPPSC","url":"https://kppsc.gov.pk/","match":"post name in applied jobs"},
+    {"name":"BPSC Balochistan","url":"https://bpsc.gob.pk/","match":"post name in applied jobs"},
+    {"name":"NTS","url":"https://www.nts.org.pk/","match":"post name in applied jobs"},
+    {"name":"ETEA KP","url":"https://etea.online/","match":"post name in applied jobs"},
+    {"name":"Sindh Police","url":"https://sindhpolice.gov.pk/jobs","match":"post name in applied jobs"},
+    {"name":"National Job Portal","url":"https://njp.gov.pk/","match":"post name in applied jobs"}
+  ]
+}
