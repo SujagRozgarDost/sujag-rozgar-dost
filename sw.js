@@ -26,3 +26,11 @@ self.addEventListener("notificationclick",e=>{
     return clients.openWindow(".");
   }));
 });
+
+// Closed-app push from free Cloudflare Worker
+self.addEventListener("push",e=>{
+  let d={title:"Sujag Rozgar Dost — Every Job, On Time",body:"New jobs are open. Tap to see.",url:"."};
+  try{d={...d,...e.data.json()};}catch(err){}
+  e.waitUntil(self.registration.showNotification(d.title,{
+    body:d.body,icon:"logo.png",badge:"icon-192.png",tag:"srd-push",data:{url:d.url}}));
+});
