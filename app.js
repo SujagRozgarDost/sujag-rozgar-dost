@@ -81,7 +81,7 @@ function jobCard(j){
     +'<button class="btn btn-ghost" data-share="'+j.id+'">↗ '+esc(L.share||"Share")+"</button>"
     +"</div></article>";
 }
-function render(){renderPrep();
+function render(){try{renderPrep()}catch(e){}
   const L=t();
   document.documentElement.lang=lang==="sd"?"sd":lang;
   document.documentElement.dir=lang==="sd"?"rtl":"ltr";if(window.paintButtons)paintButtons();
