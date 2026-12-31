@@ -158,7 +158,7 @@ $("p-save").onclick=()=>{
 ["c-name","c-city","c-qual","c-skills","c-exp","c-phone","c-email"].forEach(id=>$(id).oninput=renderCV);
 $("cv-copy").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText($("cv-preview").innerText);
 $("cv-print").onclick=()=>window.print();
-$("notif-enable").onclick=async()=>{if("Notification" in window)await Notification.requestPermission();render();notifyMatched(true);subscribePush();subscribeFirebasePush()};
+$("notif-enable").onclick=async()=>{if("Notification" in window)await Notification.requestPermission();render();notifyMatched(true);subscribePush();subscribeFirebasePush().then(ok=>{$("notif-status").textContent="Notification: "+Notification.permission+" · Push: "+(ok?"registered ✓":"failed — tap Enable again")})};
 $("notif-test").onclick=async()=>{
   if(!("Notification" in window))return;
   if(Notification.permission!=="granted")await Notification.requestPermission();
