@@ -1,0 +1,18 @@
+name: Daily push (OneSignal)
+on:
+  schedule:
+    - cron: "0 4 * * *"
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python push/send_onesignal.py
+        env:
+          ONESIGNAL_APP_ID: 3ff9ff0e-b513-46ff-ab0d-6b34f4776e79
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
