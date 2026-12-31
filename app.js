@@ -1,8 +1,11 @@
 "use strict";
+// Free closed-app push (Cloudflare Worker). Fill after Worker deploy.
+const PUSH_CONFIG={workerUrl:"",vapidPublicKey:"BNVZ6kefl8hUxVvvYIaKNYViMTSmT4CdyAK2r1Ilkv4d_XFzxp4CXZYpjCuHR0BYLk6DgcHTFc99vrG3m_HxGIU"};
+const FIREBASE_CONFIG={apiKey:"AIzaSyAIb9Ir9jquhyCCBhQZilU4hohzAGVR53M",authDomain:"sujag-rozgar-dost.firebaseapp.com",projectId:"sujag-rozgar-dost",storageBucket:"sujag-rozgar-dost.firebasestorage.app",messagingSenderId:"874822682084",appId:"1:874822682084:web:c2561b21a3e9897809f3f1"};
 const T = {
-en:{tag:"Every Job, On Time",total:"All Jobs",govt:"Government",priv:"Private",matched:"Matched for you",search:"Search post, department or city…",all:"All",last:"Last date",posted:"Posted",qual:"Qualification",age:"Age",posts:"Posts",fee:"Fee",area:"Area",apply:"Apply on Official Website",adpdf:"Official Advertisement (PDF)",how:"How to apply",docs:"Documents needed",source:"Source",save:"Save",saved:"Saved",applied:"Applied",more:"Show more jobs",daysLeft:"days left",closing:"Closing soon",match:"Matches you",updated:"Jobs last updated",privacy:"We never ask for CNIC, date of birth, domicile/PRC numbers, documents, passwords or bank details. Your profile stays only on your phone.",name:"Your name (optional)",qualL:"Your qualification",ageL:"Your age",prov:"Province / region",dist:"District",skills:"Skills",saveProfile:"Save profile",profileSaved:"Profile saved on this phone. Matched jobs are now marked.",cvName:"Full name",cvCity:"City / District",cvQual:"Education",cvSkills:"Skills",cvExp:"Experience (short)",cvPhone:"Phone (only if you want it on your CV)",cvEmail:"Email (only if you want it on your CV)",cvCopy:"Copy CV text",cvPrint:"Print / Save PDF",notif:"Notifications",notifEnable:"Enable notifications",notifTest:"Test notification",remind:"Remind me before last date (days)",notifNote:"Alerts work while the app is open. Closed-app push will come later with a free server.",sources:"Where jobs come from",sourcesText:"Checked daily from official sources: National Job Portal, FPSC, SPSC, PPSC, KPPSC, BPSC, Sindh Job Portal, STS, NTS, ETEA, government departments, universities, hospitals, banks, NGOs and company career pages. Apply Now always goes to the official page — never a third-party blog.",clear:"Clear my data from this phone",tabs:["Jobs","Profile","Short CV","Settings"],verify:"Confirm on the official advertisement before applying.",regions:["All Pakistan","Federal","Sindh","Punjab","Khyber Pakhtunkhwa","Balochistan","Azad Kashmir","Gilgit-Baltistan"],install:"Install App (Free)",offline:"You are offline — showing saved jobs",notifTitle:"Sujag Rozgar Dost",notifBody:n=>n+" jobs match your profile. You can apply now.",notifClosing:n=>n+" matched jobs are closing soon. Apply before the last date.",empty:"No jobs found for this filter. Try All Jobs or another region.",emptyMatched:"Save your profile first (qualification and district), then matched jobs will appear here.",results:n=>n+" jobs shown"},
-sd:{tag:"هر نوڪري، وقت تي",total:"سڀ نوڪريون",govt:"سرڪاري",priv:"خانگي",matched:"توهان لاءِ مناسب",search:"اسامي، کاتو يا شهر ڳوليو…",all:"سڀ",last:"آخري تاريخ",posted:"شايع ٿيل",qual:"تعليم",age:"عمر",posts:"پوسٽون",fee:"فيس",area:"علائقو",apply:"سرڪاري ويب سائيٽ تي درخواست ڏيو",adpdf:"سرڪاري اشتهار (PDF)",how:"درخواست ڪيئن ڏجي",docs:"گهربل دستاويز",source:"ذريعو",save:"محفوظ ڪريو",saved:"محفوظ ٿيل",applied:"درخواست ڏنل",more:"وڌيڪ نوڪريون ڏيکاريو",daysLeft:"ڏينهن باقي",closing:"جلد بند ٿيندي",match:"توهان لاءِ مناسب",updated:"نوڪريون آخري ڀيرو تازيون ٿيون",privacy:"اسان ڪڏهن به CNIC، ڄم جي تاريخ، ڊوميسائل نمبر، دستاويز، پاسورڊ يا بئنڪ جي تفصيل نٿا گهرون. توهان جي پروفائيل رڳو توهان جي فون ۾ رهي ٿي.",name:"توهان جو نالو (اختياري)",qualL:"توهان جي تعليم",ageL:"توهان جي عمر",prov:"صوبو / علائقو",dist:"ضلعو",skills:"مهارتون",saveProfile:"پروفائيل محفوظ ڪريو",profileSaved:"پروفائيل هن فون ۾ محفوظ ٿي وئي.",cvName:"پورو نالو",cvCity:"شهر / ضلعو",cvQual:"تعليم",cvSkills:"مهارتون",cvExp:"تجربو (مختصر)",cvPhone:"فون (صرف جيڪڏهن CV ۾ وجهڻ چاهيو)",cvEmail:"اي ميل (صرف جيڪڏهن CV ۾ وجهڻ چاهيو)",cvCopy:"CV ڪاپي ڪريو",cvPrint:"پرنٽ / PDF محفوظ ڪريو",notif:"نوٽيفڪيشن",notifEnable:"نوٽيفڪيشن آن ڪريو",notifTest:"ٽيسٽ نوٽيفڪيشن",remind:"آخري تاريخ کان اڳ ياد ڏياريو (ڏينهن)",notifNote:"ايپ کليل هجي ته اطلاع ڪم ڪن ٿا. بند ايپ تي اطلاع بعد ۾ مفت سرور وسيلي ايندو.",sources:"نوڪريون ڪٿان اچن ٿيون",sourcesText:"روز سرڪاري ذريعن مان چيڪ ٿين ٿيون: نيشنل جاب پورٽل، FPSC، SPSC، PPSC، KPPSC، BPSC، سنڌ جاب پورٽل، STS، NTS، ETEA، سرڪاري کاتا، يونيورسٽيون، اسپتالون، بئنڪون ۽ ڪمپنيون. اپلاءِ هميشه سرڪاري پيج تي وڃي ٿو.",clear:"منهنجو ڊيٽا هن فون مان صاف ڪريو",tabs:["نوڪريون","منهنجي معلومات","مختصر CV","ترتيب"],verify:"درخواست ڏيڻ کان اڳ سرڪاري اشتهار ۾ تصديق ڪريو.",regions:["سڄو پاڪستان","وفاقي","سنڌ","پنجاب","خيبر پختونخواهه","بلوچستان","آزاد ڪشمير","گلگت بلتستان"],install:"ايپ انسٽال ڪريو (مفت)",offline:"توهان آف لائن آهيو — محفوظ نوڪريون ڏيکاري رهيا آهيون",notifTitle:"سجاڳ روزگار دوست",notifBody:n=>n+" نوڪريون توهان جي پروفائيل سان مناسب آهن. هاڻي درخواست ڏئي سگهو ٿا.",notifClosing:n=>n+" مناسب نوڪريون جلد بند ٿينديون. آخري تاريخ کان اڳ درخواست ڏيو.",empty:"هن فلٽر لاءِ ڪا نوڪري نه ملي. سڀ نوڪريون يا ٻيو علائقو آزمايو.",emptyMatched:"پهرين پنهنجي پروفائيل محفوظ ڪريو (تعليم ۽ ضلعو)، پوءِ مناسب نوڪريون هتي اينديون.",results:n=>n+" نوڪريون ڏيکاريل"},
-ur:{tag:"Har Naukri, Waqt Par",total:"Tamam Naukriyan",govt:"Sarkari",priv:"Ghair Sarkari",matched:"Aap ke liye munasib",search:"Asami, mehkarma ya sheher talash karen…",all:"Tamam",last:"Aakhri tareekh",posted:"Shaya hui",qual:"Taleem",age:"Umar",posts:"Asamiyan",fee:"Fees",area:"Ilaqa",apply:"Sarkari Website par Darkhwast den",adpdf:"Sarkari Ishtihar (PDF)",how:"Darkhwast kaise den",docs:"Zaroori kagzat",source:"Zariya",save:"Mehfooz karen",saved:"Mehfooz shuda",applied:"Darkhwast de di",more:"Mazeed naukriyan dikhayen",daysLeft:"din baqi",closing:"Jald band hogi",match:"Aap ke liye munasib",updated:"Naukriyan aakhri martaba taza hui",privacy:"Hum kabhi CNIC, date of birth, domicile/PRC number, documents, password ya bank details nahi mangte. Aap ki profile sirf aap ke phone me rehti hai.",name:"Aap ka naam (ikhtiyari)",qualL:"Aap ki taleem",ageL:"Aap ki umar",prov:"Sooba / ilaqa",dist:"Zila",skills:"Maharaten",saveProfile:"Profile save karen",profileSaved:"Profile is phone me save ho gayi. Matched jobs par nishan lag gaya hai.",cvName:"Poora naam",cvCity:"Sheher / Zila",cvQual:"Taleem",cvSkills:"Maharaten",cvExp:"Tajurba (mukhtasar)",cvPhone:"Phone (sirf agar CV me dalna chahen)",cvEmail:"Email (sirf agar CV me dalna chahen)",cvCopy:"CV text copy karen",cvPrint:"Print / PDF save karen",notif:"Ittilaat",notifEnable:"Ittilaat on karen",notifTest:"Azmaishi ittila",remind:"Aakhri tareekh se pehle yaad dihani (din)",notifNote:"App khuli ho to alerts kaam karte hain. Band app par push baad me free server se ayega.",sources:"Naukriyan kahan se aati hain",sourcesText:"Roz official sources se check hoti hain: National Job Portal, FPSC, SPSC, PPSC, KPPSC, BPSC, Sindh Job Portal, STS, NTS, ETEA, government departments, universities, hospitals, banks, NGOs aur companies ki career pages. Apply Now hamesha official page par jata hai — kisi blog par nahi.",clear:"Mera data is phone se saaf karen",tabs:["Naukriyan","Meri Maloomat","Mukhtasar CV","Tarteeb"],verify:"Darkhwast se pehle sarkari ishtihar me tasdeeq kar len.",regions:["Poora Pakistan","Wafaqi","Sindh","Punjab","Khyber Pakhtunkhwa","Balochistan","Azad Kashmir","Gilgit-Baltistan"],install:"App Install karen (Muft)",offline:"Aap offline hain — mehfooz naukriyan dikha rahe hain",notifTitle:"Sujag Rozgar Dost",notifBody:n=>n+" naukriyan aap ki maloomat se munasib hain. Aap abhi darkhwast de sakte hain.",notifClosing:n=>n+" munasib naukriyan jald band hongi. Aakhri tareekh se pehle darkhwast den.",empty:"Is filter ke liye koi naukri nahi mili. Tamam Naukriyan ya doosra ilaqa azmayen.",emptyMatched:"Pehle apni maloomat mehfooz karen (taleem aur zila), phir munasib naukriyan yahan ayengi.",results:n=>n+" naukriyan dikhayi ja rahi hain"}
+en:{tag:"Every Job, On Time",total:"All Jobs",govt:"Government",priv:"Private",matched:"Matched for you",search:"Search post, department or city…",all:"All",last:"Last date",posted:"Posted",qual:"Qualification",age:"Age",posts:"Posts",fee:"Fee",area:"Area",apply:"Apply on Official Website",adpdf:"Official Advertisement (PDF)",how:"How to apply",docs:"Documents needed",source:"Source",save:"Save",saved:"Saved",applied:"Applied",more:"Show more jobs",daysLeft:"days left",closing:"Closing soon",match:"Matches you",updated:"Jobs last updated",privacy:"We never ask for CNIC, date of birth, domicile/PRC numbers, documents, passwords or bank details. Your profile stays only on your phone.",name:"Your name (optional)",qualL:"Your qualification",ageL:"Your age",prov:"Province / region",dist:"District",skills:"Skills",saveProfile:"Save profile",profileSaved:"Profile saved on this phone. Matched jobs are now marked.",cvName:"Full name",cvCity:"City / District",cvQual:"Education",cvSkills:"Skills",cvExp:"Experience (short)",cvPhone:"Phone (only if you want it on your CV)",cvEmail:"Email (only if you want it on your CV)",cvCopy:"Copy CV text",cvPrint:"Print / Save PDF",notif:"Notifications",notifEnable:"Enable notifications",notifTest:"Test notification",remind:"Remind me before last date (days)",notifNote:"Alerts work while the app is open. Closed-app push will come later with a free server.",sources:"Where jobs come from",sourcesText:"Checked daily from official sources: National Job Portal, FPSC, SPSC, PPSC, KPPSC, BPSC, Sindh Job Portal, STS, NTS, ETEA, government departments, universities, hospitals, banks, NGOs and company career pages. Apply Now always goes to the official page — never a third-party blog.",clear:"Clear my data from this phone",tabs:["Jobs","Profile","Short CV","Test Preparation","Settings"],prepTitle:"Test Preparation — Official Past Papers",prepNote:"Only official papers and sample papers from the commission or testing service itself. Some commissions do not publish MCQ past papers; for those, use the official syllabus and sample paper.",officialPaper:"Official paper / page",verify:"Confirm on the official advertisement before applying.",regions:["All Pakistan","Federal","Sindh","Punjab","Khyber Pakhtunkhwa","Balochistan","Azad Kashmir","Gilgit-Baltistan"],install:"Install App (Free)",offline:"You are offline — showing saved jobs",notifTitle:"Sujag Rozgar Dost",notifBody:n=>n+" jobs match your profile. You can apply now.",notifClosing:n=>n+" matched jobs are closing soon. Apply before the last date.",empty:"No jobs found for this filter. Try All Jobs or another region.",emptyMatched:"Save your profile first (qualification and district), then matched jobs will appear here.",results:n=>n+" jobs shown",share:"Share"},
+sd:{tag:"هر نوڪري، وقت تي",total:"سڀ نوڪريون",govt:"سرڪاري",priv:"خانگي",matched:"توهان لاءِ مناسب",search:"اسامي، کاتو يا شهر ڳوليو…",all:"سڀ",last:"آخري تاريخ",posted:"شايع ٿيل",qual:"تعليم",age:"عمر",posts:"پوسٽون",fee:"فيس",area:"علائقو",apply:"سرڪاري ويب سائيٽ تي درخواست ڏيو",adpdf:"سرڪاري اشتهار (PDF)",how:"درخواست ڪيئن ڏجي",docs:"گهربل دستاويز",source:"ذريعو",save:"محفوظ ڪريو",saved:"محفوظ ٿيل",applied:"درخواست ڏنل",more:"وڌيڪ نوڪريون ڏيکاريو",daysLeft:"ڏينهن باقي",closing:"جلد بند ٿيندي",match:"توهان لاءِ مناسب",updated:"نوڪريون آخري ڀيرو تازيون ٿيون",privacy:"اسان ڪڏهن به CNIC، ڄم جي تاريخ، ڊوميسائل نمبر، دستاويز، پاسورڊ يا بئنڪ جي تفصيل نٿا گهرون. توهان جي پروفائيل رڳو توهان جي فون ۾ رهي ٿي.",name:"توهان جو نالو (اختياري)",qualL:"توهان جي تعليم",ageL:"توهان جي عمر",prov:"صوبو / علائقو",dist:"ضلعو",skills:"مهارتون",saveProfile:"پروفائيل محفوظ ڪريو",profileSaved:"پروفائيل هن فون ۾ محفوظ ٿي وئي.",cvName:"پورو نالو",cvCity:"شهر / ضلعو",cvQual:"تعليم",cvSkills:"مهارتون",cvExp:"تجربو (مختصر)",cvPhone:"فون (صرف جيڪڏهن CV ۾ وجهڻ چاهيو)",cvEmail:"اي ميل (صرف جيڪڏهن CV ۾ وجهڻ چاهيو)",cvCopy:"CV ڪاپي ڪريو",cvPrint:"پرنٽ / PDF محفوظ ڪريو",notif:"نوٽيفڪيشن",notifEnable:"نوٽيفڪيشن آن ڪريو",notifTest:"ٽيسٽ نوٽيفڪيشن",remind:"آخري تاريخ کان اڳ ياد ڏياريو (ڏينهن)",notifNote:"ايپ کليل هجي ته اطلاع ڪم ڪن ٿا. بند ايپ تي اطلاع بعد ۾ مفت سرور وسيلي ايندو.",sources:"نوڪريون ڪٿان اچن ٿيون",sourcesText:"روز سرڪاري ذريعن مان چيڪ ٿين ٿيون: نيشنل جاب پورٽل، FPSC، SPSC، PPSC، KPPSC، BPSC، سنڌ جاب پورٽل، STS، NTS، ETEA، سرڪاري کاتا، يونيورسٽيون، اسپتالون، بئنڪون ۽ ڪمپنيون. اپلاءِ هميشه سرڪاري پيج تي وڃي ٿو.",clear:"منهنجو ڊيٽا هن فون مان صاف ڪريو",tabs:["نوڪريون","منهنجي معلومات","مختصر CV","ٽيسٽ جي تياري","ترتيب"],prepTitle:"ٽيسٽ جي تياري — سرڪاري پراڻا پيپر",prepNote:"رڳو ڪميشن يا ٽيسٽنگ سروس جا سرڪاري پيپر ۽ نموني جا پيپر. ڪجهه ڪميشن MCQ پراڻا پيپر شايع نٿا ڪن؛ انهن لاءِ سرڪاري نصاب ۽ نموني جو پيپر استعمال ڪريو.",officialPaper:"سرڪاري پيپر / صفحو",verify:"درخواست ڏيڻ کان اڳ سرڪاري اشتهار ۾ تصديق ڪريو.",regions:["سڄو پاڪستان","وفاقي","سنڌ","پنجاب","خيبر پختونخواهه","بلوچستان","آزاد ڪشمير","گلگت بلتستان"],install:"ايپ انسٽال ڪريو (مفت)",offline:"توهان آف لائن آهيو — محفوظ نوڪريون ڏيکاري رهيا آهيون",notifTitle:"سجاڳ روزگار دوست",notifBody:n=>n+" نوڪريون توهان جي پروفائيل سان مناسب آهن. هاڻي درخواست ڏئي سگهو ٿا.",notifClosing:n=>n+" مناسب نوڪريون جلد بند ٿينديون. آخري تاريخ کان اڳ درخواست ڏيو.",empty:"هن فلٽر لاءِ ڪا نوڪري نه ملي. سڀ نوڪريون يا ٻيو علائقو آزمايو.",emptyMatched:"پهرين پنهنجي پروفائيل محفوظ ڪريو (تعليم ۽ ضلعو)، پوءِ مناسب نوڪريون هتي اينديون.",results:n=>n+" نوڪريون ڏيکاريل",share:"شيئر ڪريو"},
+ur:{tag:"Har Naukri, Waqt Par",total:"Tamam Naukriyan",govt:"Sarkari",priv:"Ghair Sarkari",matched:"Aap ke liye munasib",search:"Asami, mehkarma ya sheher talash karen…",all:"Tamam",last:"Aakhri tareekh",posted:"Shaya hui",qual:"Taleem",age:"Umar",posts:"Asamiyan",fee:"Fees",area:"Ilaqa",apply:"Sarkari Website par Darkhwast den",adpdf:"Sarkari Ishtihar (PDF)",how:"Darkhwast kaise den",docs:"Zaroori kagzat",source:"Zariya",save:"Mehfooz karen",saved:"Mehfooz shuda",applied:"Darkhwast de di",more:"Mazeed naukriyan dikhayen",daysLeft:"din baqi",closing:"Jald band hogi",match:"Aap ke liye munasib",updated:"Naukriyan aakhri martaba taza hui",privacy:"Hum kabhi CNIC, date of birth, domicile/PRC number, documents, password ya bank details nahi mangte. Aap ki profile sirf aap ke phone me rehti hai.",name:"Aap ka naam (ikhtiyari)",qualL:"Aap ki taleem",ageL:"Aap ki umar",prov:"Sooba / ilaqa",dist:"Zila",skills:"Maharaten",saveProfile:"Profile save karen",profileSaved:"Profile is phone me save ho gayi. Matched jobs par nishan lag gaya hai.",cvName:"Poora naam",cvCity:"Sheher / Zila",cvQual:"Taleem",cvSkills:"Maharaten",cvExp:"Tajurba (mukhtasar)",cvPhone:"Phone (sirf agar CV me dalna chahen)",cvEmail:"Email (sirf agar CV me dalna chahen)",cvCopy:"CV text copy karen",cvPrint:"Print / PDF save karen",notif:"Ittilaat",notifEnable:"Ittilaat on karen",notifTest:"Azmaishi ittila",remind:"Aakhri tareekh se pehle yaad dihani (din)",notifNote:"App khuli ho to alerts kaam karte hain. Band app par push baad me free server se ayega.",sources:"Naukriyan kahan se aati hain",sourcesText:"Roz official sources se check hoti hain: National Job Portal, FPSC, SPSC, PPSC, KPPSC, BPSC, Sindh Job Portal, STS, NTS, ETEA, government departments, universities, hospitals, banks, NGOs aur companies ki career pages. Apply Now hamesha official page par jata hai — kisi blog par nahi.",clear:"Mera data is phone se saaf karen",tabs:["Naukriyan","Meri Maloomat","Mukhtasar CV","Test Tayyari","Tarteeb"],prepTitle:"Test Tayyari — Official Past Papers",prepNote:"Sirf commission ya testing service ke official papers aur sample papers. Kuch commissions MCQ past papers publish nahi karte; un ke liye official syllabus aur sample paper use karen.",officialPaper:"Official paper / page",verify:"Darkhwast se pehle sarkari ishtihar me tasdeeq kar len.",regions:["Poora Pakistan","Wafaqi","Sindh","Punjab","Khyber Pakhtunkhwa","Balochistan","Azad Kashmir","Gilgit-Baltistan"],install:"App Install karen (Muft)",offline:"Aap offline hain — mehfooz naukriyan dikha rahe hain",notifTitle:"Sujag Rozgar Dost",notifBody:n=>n+" naukriyan aap ki maloomat se munasib hain. Aap abhi darkhwast de sakte hain.",notifClosing:n=>n+" munasib naukriyan jald band hongi. Aakhri tareekh se pehle darkhwast den.",empty:"Is filter ke liye koi naukri nahi mili. Tamam Naukriyan ya doosra ilaqa azmayen.",emptyMatched:"Pehle apni maloomat mehfooz karen (taleem aur zila), phir munasib naukriyan yahan ayengi.",results:n=>n+" naukriyan dikhayi ja rahi hain",share:"Share karen"}
 };
 const REGION_KEYS=["All Pakistan","Federal","Sindh","Punjab","Khyber Pakhtunkhwa","Balochistan","Azad Kashmir","Gilgit-Baltistan"];
 const QUAL_ORDER=["Primary","Middle","Matric","Intermediate","Bachelor","Master"];
@@ -75,9 +78,10 @@ function jobCard(j){
     +'<div class="row">'+btn
     +'<button class="btn btn-ghost" data-mark="saved" data-id="'+j.id+'">'+esc(mark==="saved"?"✓ "+L.saved:L.save)+"</button>"
     +'<button class="btn btn-ghost" data-mark="applied" data-id="'+j.id+'">'+esc(mark==="applied"?"✓ "+L.applied:L.applied)+"</button>"
+    +'<button class="btn btn-ghost" data-share="'+j.id+'">↗ '+esc(L.share||"Share")+"</button>"
     +"</div></article>";
 }
-function render(){
+function render(){renderPrep();
   const L=t();
   document.documentElement.lang=lang==="sd"?"sd":lang;
   document.documentElement.dir=lang==="sd"?"rtl":"ltr";if(window.paintButtons)paintButtons();
@@ -133,7 +137,16 @@ $("search").oninput=e=>{query=e.target.value.trim().toLowerCase();shown=20;rende
 $("type-chips").onclick=e=>{const b=e.target.closest("[data-type]");if(b){typeFilter=b.dataset.type;shown=20;render()}};
 $("region-chips").onclick=e=>{const b=e.target.closest("[data-region]");if(b){regionFilter=b.dataset.region;shown=20;render()}};
 $("more").onclick=()=>{shown+=20;render()};
-$("jobs").onclick=e=>{const b=e.target.closest("[data-mark]");if(!b)return;
+$("jobs").onclick=e=>{
+  const sh=e.target.closest("[data-share]");
+  if(sh){const j=jobs.find(x=>String(x.id)===sh.dataset.share);
+    if(j){const text=j.title+" — "+j.department+"\nLast date: "+fmtDate(j.lastDate)
+      +"\nApply: "+(j.applyUrl||j.adPdfUrl||"")
+      +"\nSujag Rozgar Dost — Every Job, On Time\nhttps://sujagrozgardost.github.io/sujag-rozgar-dost/";
+      if(navigator.share)navigator.share({title:j.title,text}).catch(()=>{});
+      else window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");}
+    return;}
+  const b=e.target.closest("[data-mark]");if(!b)return;
   marks[b.dataset.id]=marks[b.dataset.id]===b.dataset.mark?"":b.dataset.mark;
   localStorage.setItem("srd-marks",JSON.stringify(marks));render()};
 $("p-save").onclick=()=>{
@@ -145,7 +158,7 @@ $("p-save").onclick=()=>{
 ["c-name","c-city","c-qual","c-skills","c-exp","c-phone","c-email"].forEach(id=>$(id).oninput=renderCV);
 $("cv-copy").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText($("cv-preview").innerText);
 $("cv-print").onclick=()=>window.print();
-$("notif-enable").onclick=async()=>{if("Notification" in window)await Notification.requestPermission();render();notifyMatched(true)};
+$("notif-enable").onclick=async()=>{if("Notification" in window)await Notification.requestPermission();render();notifyMatched(true);subscribePush();subscribeFirebasePush()};
 $("notif-test").onclick=async()=>{
   if(!("Notification" in window))return;
   if(Notification.permission!=="granted")await Notification.requestPermission();
@@ -204,4 +217,70 @@ function notifyMatched(force){
   if(navigator.serviceWorker&&navigator.serviceWorker.ready){
     navigator.serviceWorker.ready.then(r=>r.showNotification(L.notifTitle,{body,icon:"logo.png",badge:"icon-192.png",tag:"srd-matched"})).catch(()=>{try{new Notification(L.notifTitle,{body,icon:"logo.png"})}catch(e){}});
   }else{try{new Notification(L.notifTitle,{body,icon:"logo.png"})}catch(e){}}
+}
+
+// Subscribe this phone for daily closed-app push (no personal data sent)
+async function subscribePush(){
+  if(!PUSH_CONFIG.workerUrl||!PUSH_CONFIG.vapidPublicKey)return false;
+  if(!("serviceWorker" in navigator)||!("PushManager" in window))return false;
+  if(Notification.permission!=="granted")return false;
+  try{
+    const reg=await navigator.serviceWorker.ready;
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub){
+      const key=Uint8Array.from(atob(PUSH_CONFIG.vapidPublicKey.replace(/-/g,"+").replace(/_/g,"/")),
+        c=>c.charCodeAt(0));
+      sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+    }
+    await fetch(PUSH_CONFIG.workerUrl+"/subscribe",{method:"POST",
+      headers:{"Content-Type":"application/json"},body:JSON.stringify(sub)});
+    return true;
+  }catch(e){return false;}
+}
+
+// Test Preparation: official past/sample papers only (verified official URLs)
+const PREP_LINKS=[
+ {name:"STS Sukkur IBA — Sample Papers (PST / JEST / ECT)",url:"https://www.iba-suk.edu.pk/sts/sample-papers"},
+ {name:"STS — JEST Sample Test Paper (PDF)",url:"https://iba-suk.edu.pk/Content/pdf/sts/samples/Sample_Paper-JEST%20Related_RSU.pdf"},
+ {name:"SPSC Sindh — CCE Past Paper 2021 (PDF)",url:"https://spsc.gov.pk/Past_Papers/CCE/CCE_2021.pdf"},
+ {name:"SPSC Sindh — CCE Past Paper 2019 (PDF)",url:"https://spsc.gov.pk/Past_Papers/CCE/CCE_2019.pdf"},
+ {name:"KPPSC — Competitive Examination Past Papers",url:"https://www.kppsc.gov.pk/past_papers"},
+ {name:"FPSC — Official Website (CSS Previous Papers, Syllabus, Answer Keys)",url:"https://www.fpsc.gov.pk/"},
+ {name:"PPSC Punjab — Official Website (PMS Past Papers, Syllabus)",url:"https://www.ppsc.gop.pk/"}
+];
+function renderPrep(){
+  const L=t();const title=$("prep-title");if(!title)return;
+  title.textContent=L.prepTitle||"Test Preparation";
+  $("prep-note").textContent=L.prepNote||"";
+  $("prep-list").innerHTML=PREP_LINKS.map(p=>
+    '<div class="job"><div class="job-title">'+esc(p.name)+'</div>'
+    +'<div class="actions"><a class="btn btn-main" target="_blank" rel="noopener" href="'
+    +esc(p.url)+'">'+esc(L.officialPaper||"Official paper")+'</a></div></div>').join("");
+}
+
+// Firebase free push: get this phone's token, store only the token (no personal data)
+async function subscribeFirebasePush(){
+  if(Notification.permission!=="granted")return false;
+  try{
+    const load=s=>new Promise((res,rej)=>{const el=document.createElement("script");
+      el.src=s;el.onload=res;el.onerror=rej;document.head.appendChild(el);});
+    if(!window.firebase){
+      await load("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
+      await load("https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js");
+    }
+    if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+    const reg=await navigator.serviceWorker.register("firebase-messaging-sw.js");
+    const token=await firebase.messaging().getToken({
+      vapidKey:PUSH_CONFIG.vapidPublicKey,serviceWorkerRegistration:reg});
+    if(!token)return false;
+    localStorage.setItem("srd-fcm-token",token);
+    // Store token in Firestore via REST (create-only rules, no personal data)
+    const id=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(token))
+      .then(b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""));
+    await fetch("https://firestore.googleapis.com/v1/projects/sujag-rozgar-dost/databases/(default)/documents/tokens/"+id,{
+      method:"PATCH",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({fields:{token:{stringValue:token},
+        updatedAt:{timestampValue:new Date().toISOString()}}})});
+    return true;
+  }catch(e){return false;}
 }
