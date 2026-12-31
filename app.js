@@ -204,7 +204,7 @@ function paintButtons(){const ib=document.getElementById("install-btn");if(ib)ib
 
 // Professional matched-jobs notification
 function notifyMatched(force){
-  const L=t();const matched=jobs.filter(isMatch);
+  const L=t();const matched=jobs.filter(j=>isMatch(j)&&daysLeft(j.lastDate)>=0);
   const closing=matched.filter(j=>{const d=daysLeft(j.lastDate);return d!==null&&d>=0&&d<=3}).length;
   const banner=document.getElementById("match-banner");
   if(banner){banner.style.display=matched.length?"block":"none";
