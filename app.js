@@ -88,9 +88,9 @@ function render(){try{renderPrep()}catch(e){}
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
   $("tagline").textContent=L.tag;
   $("st-total").textContent=jobs.filter(j=>daysLeft(j.lastDate)>=0).length;$("st-total-l").textContent=L.total;
-  $("st-govt").textContent=jobs.filter(j=>j.jobType==="govt").length;$("st-govt-l").textContent=L.govt;
-  $("st-priv").textContent=jobs.filter(j=>j.jobType==="private").length;$("st-priv-l").textContent=L.priv;
-  $("st-match").textContent=jobs.filter(isMatch).length;$("st-match-l").textContent=L.matched;
+  $("st-govt").textContent=jobs.filter(j=>j.jobType==="govt"&&daysLeft(j.lastDate)>=0).length;$("st-govt-l").textContent=L.govt;
+  $("st-priv").textContent=jobs.filter(j=>j.jobType==="private"&&daysLeft(j.lastDate)>=0).length;$("st-priv-l").textContent=L.priv;
+  $("st-match").textContent=jobs.filter(j=>isMatch(j)&&daysLeft(j.lastDate)>=0).length;$("st-match-l").textContent=L.matched;
   $("updated").textContent=L.updated+": "+fmtDate(updated);
   $("search").placeholder=L.search;
   const live=jobs.filter(j=>daysLeft(j.lastDate)>=0);
