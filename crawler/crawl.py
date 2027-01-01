@@ -298,6 +298,11 @@ def crawl_indus(source):
             m = re.search(r"-\s*([A-Za-z .]+?)\s+Based\b", title)
             if m:
                 loc = m.group(1).strip()
+        if not loc:
+            # Location often only inside description text (e.g. Karachi)
+            for city in ("Karachi","Badin","Sujawal","Tharparkar","Nok Kundi","Muzaffargarh","Rahim Yar Khan","Lahore","Multan","Hyderabad"):
+                if city.lower() in body.lower():
+                    loc = city; break
         job = make_job(source, title, url, body, loc,
                        qual_text=education, experience=experience)
         if job:
