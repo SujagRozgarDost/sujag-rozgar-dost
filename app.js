@@ -72,9 +72,9 @@ function jobCard(j){
     +'</div><h3>'+esc(j.title)+'</h3><div class="dept">'+esc(j.department)+"</div>"
     +'<div class="meta"><b>'+esc(L.last)+":</b> "+fmtDate(j.lastDate)+(dl>=0?" ("+dl+" "+esc(L.daysLeft)+")":"")
     +"<br><b>"+esc(L.posted)+":</b> "+fmtDate(j.postedAt)
-    +"<br><b>"+esc(L.qual)+":</b> "+esc(j.qualificationNote||j.minQualification||"")
-    +(j.areaNote?"<br><b>"+esc(L.area)+":</b> "+esc(j.areaNote):"")
-    +(j.posts?"<br><b>"+esc(L.posts)+":</b> "+esc(j.posts):"")
+    +"<br><b>"+esc(L.qual)+":</b> "+esc(enFix(j.qualificationNote)||j.minQualification||"")
+    +(j.areaNote?"<br><b>"+esc(L.area)+":</b> "+esc(enFix(j.areaNote)):"")
+    +(j.posts?"<br><b>"+esc(L.posts)+":</b> "+esc(enFix(j.posts)):"")
     +(j.fee?"<br><b>"+esc(L.fee)+":</b> "+esc(j.fee):"")
     +"</div>"
     +"<details><summary>"+esc(L.how)+"</summary><p>"+esc(j.applyMethod||"")+"</p>"
@@ -174,7 +174,9 @@ if(profile){$("p-name").value=profile.name||"";$("p-qual").value=profile.qualifi
   $("p-dist").value=profile.district||"";$("p-skills").value=profile.skills||"";}
 try{const cv=JSON.parse(localStorage.getItem("srd-cv")||"{}");
   Object.keys(cv).forEach(id=>{if($(id))$(id).value=cv[id]});}catch(e){}
-fetch("jobs.json").then(r=>r.json()).then(d=>{jobs=d.jobs||[];updated=d.updated||"";render();notifyMatched()}).catch(()=>render());
+const EN_FIX=[["har post ki tadad ad me nahi di gayi","number of posts per title not given in the advertisement"],["tajurba","experience"],["waghera","etc."],["har post ki shart portal par hai","each post requirement is on the portal"],["Lahore aur Islamabad","Lahore and Islamabad"],["Sukkur ke liye","for Sukkur"],["Staff Nurse/Doctors ki posts bhi hain","Staff Nurse/Doctor posts are also available"],["1–2 saal","1-2 years"],["Har post ki qualification alag hai","Each post has its own qualification"],["Har post ki shart alag hai","Each post has its own requirement"],["fresh graduates bhi apply kar sakte hain","fresh graduates may also apply"],["ya mutaliqa","or related"],["lazmi","required"],["ke tamam districts","all districts"],["umar","age"],["saal","years"]];
+function enFix(s){if(lang!=="en"||typeof s!=="string")return s;EN_FIX.forEach(([x,y])=>s=s.split(x).join(y));return s;}
+fetch("jobs.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{jobs=d.jobs||[];updated=d.updated||"";render();notifyMatched()}).catch(()=>render());
 if("serviceWorker" in navigator)navigator.serviceWorker.register("OneSignalSDKWorker.js").then(async r=>{
   try{
     const st=await navigator.permissions.query({name:"periodic-background-sync"});
