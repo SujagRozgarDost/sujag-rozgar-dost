@@ -20,12 +20,12 @@ jobs:
         with:
           python-version: "3.12"
       - name: Crawl official sources and update jobs.json
-        run: pip install --quiet pypdf && python3 crawler/crawl.py
+        run: pip install --quiet pypdf && python3 crawler/crawl.py && python3 crawler/check_results.py
       - name: Commit updated jobs
         run: |
           git config user.name "Sujag Rozgar Dost Bot"
           git config user.email "sujagmuashro@gmail.com"
-          git add jobs.json
+          git add jobs.json results.json
           if git diff --cached --quiet; then
             echo "No job changes today."
           else
