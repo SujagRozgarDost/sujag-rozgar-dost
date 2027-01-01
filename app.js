@@ -160,14 +160,6 @@ $("p-save").onclick=()=>{
 $("cv-copy").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText($("cv-preview").innerText);
 $("cv-print").onclick=()=>window.print();
 $("notif-enable").onclick=async()=>{if("Notification" in window)await Notification.requestPermission();render();notifyMatched(true);subscribePush();if(window.OneSignalDeferred)OneSignalDeferred.push(async function(OS){try{await OS.Notifications.requestPermission();$("notif-status").textContent="Notification: "+Notification.permission+" · Push: "+(OS.User.PushSubscription.optedIn?"registered ✓":"not subscribed")}catch(e){$("notif-status").textContent="Push failed: "+e.message}});Promise.resolve(false).then(ok=>{$("notif-status").textContent="Notification: "+Notification.permission+" · Push: "+(ok?"registered ✓":"failed: "+(window.__pushErr||"unknown"))})};
-$("notif-test").onclick=async()=>{
-  if(!("Notification" in window))return;
-  if(Notification.permission!=="granted")await Notification.requestPermission();
-  render();
-  if(Notification.permission==="granted"){notifyMatched(true);
-    const r=await navigator.serviceWorker.ready.catch(()=>null);
-    if(r)r.showNotification("Sujag Rozgar Dost",{body:t().tag,icon:"logo.png",badge:"icon-192.png",tag:"srd-test"});
-  }};
 $("clear-data").onclick=()=>{["srd-profile","srd-marks","srd-cv"].forEach(k=>localStorage.removeItem(k));
   Object.keys(localStorage).filter(k=>k.startsWith("srd-notified-")).forEach(k=>localStorage.removeItem(k));
   profile=null;marks={};
