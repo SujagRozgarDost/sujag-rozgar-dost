@@ -315,6 +315,104 @@
    "url": "https://www.engro.com/careers/",
    "jobType": "private",
    "areaScope": "Pakistan"
+  },
+  {
+   "name": "Punjab Health Department",
+   "url": "https://health.punjab.gov.pk/",
+   "areaScope": "Punjab",
+   "jobType": "govt",
+   "type": "generic_links"
+  },
+  {
+   "name": "Punjab Education Department",
+   "url": "https://schools.punjab.gov.pk/",
+   "areaScope": "Punjab",
+   "jobType": "govt",
+   "type": "generic_links"
+  },
+  {
+   "name": "Punjab Police",
+   "url": "https://punjabpolice.gov.pk/",
+   "areaScope": "Punjab",
+   "jobType": "govt",
+   "type": "generic_links"
+  },
+  {
+   "name": "University of the Punjab",
+   "url": "https://www.pu.edu.pk/",
+   "areaScope": "Punjab",
+   "jobType": "govt",
+   "type": "generic_links"
+  },
+  {
+   "name": "King Edward Medical University",
+   "url": "https://kemu.edu.pk/",
+   "areaScope": "Punjab",
+   "jobType": "govt",
+   "type": "generic_links"
+  },
+  {
+   "name": "Shaukat Khanum Hospital",
+   "url": "https://shaukatkhanum.org.pk/",
+   "areaScope": "Punjab",
+   "jobType": "private",
+   "type": "generic_links"
+  },
+  {
+   "name": "KP Health Department",
+   "url": "https://healthkp.gov.pk/",
+   "areaScope": "Khyber Pakhtunkhwa",
+   "jobType": "govt",
+   "type": "generic_links"
+  },
+  {
+   "name": "KP Police",
+   "url": "https://kppolice.gov.pk/",
+   "areaScope": "Khyber Pakhtunkhwa",
+   "jobType": "govt",
+   "type": "generic_links"
+  },
+  {
+   "name": "University of Peshawar",
+   "url": "https://www.uop.edu.pk/",
+   "areaScope": "Khyber Pakhtunkhwa",
+   "jobType": "govt",
+   "type": "generic_links"
+  },
+  {
+   "name": "Khyber Medical University",
+   "url": "https://www.kmu.edu.pk/",
+   "areaScope": "Khyber Pakhtunkhwa",
+   "jobType": "govt",
+   "type": "generic_links"
+  },
+  {
+   "name": "Balochistan Health Department",
+   "url": "https://health.balochistan.gov.pk/",
+   "areaScope": "Balochistan",
+   "jobType": "govt",
+   "type": "generic_links"
+  },
+  {
+   "name": "Balochistan Police",
+   "url": "https://balochistanpolice.gov.pk/",
+   "areaScope": "Balochistan",
+   "jobType": "govt",
+   "type": "generic_links"
+  },
+  {
+   "name": "University of Balochistan",
+   "url": "https://www.uob.edu.pk/",
+   "areaScope": "Balochistan",
+   "jobType": "govt",
+   "type": "generic_links"
+  },
+  {
+   "name": "Bolan Medical University",
+   "url": "https://www.bumhs.edu.pk/",
+   "areaScope": "Balochistan",
+   "jobType": "govt",
+   "type": "generic_links"
   }
  ]
 }
