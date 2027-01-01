@@ -274,7 +274,7 @@ async function subscribeFirebasePush(){
   }catch(e){window.__pushErr=(e&&e.code||"")+" "+((e&&e.message)||e);return false;}
 }
 
-if($("share-app"))$("share-app").onclick=async()=>{const t="SUJAG ROZGAR DOST — Every Job, On Time. Government + Private jobs, official sources only, no CNIC. https://sujagrozgardost.github.io/sujag-rozgar-dost/";if(navigator.share){try{await navigator.share({title:"Sujag Rozgar Dost",text:t,url:"https://sujagrozgardost.github.io/sujag-rozgar-dost/"})}catch(e){}}else{window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}};
+if($("share-app"))$("share-app").onclick=async()=>{const t="SUJAG ROZGAR DOST — Every Job, On Time. Government + Private jobs, official sources only, no CNIC. https://drive.google.com/file/d/1jWEAZK7T-vGDy_vg_OAcIT8urx2s6n-U/view?usp=drivesdk";if(navigator.share){try{await navigator.share({title:"Sujag Rozgar Dost",text:t,url:"https://drive.google.com/file/d/1jWEAZK7T-vGDy_vg_OAcIT8urx2s6n-U/view?usp=drivesdk"})}catch(e){}}else{window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}};
 fetch("results.json").then(r=>r.json()).then(d=>{
  const el=$("results-list"); if(el) el.innerHTML=(d.results||[]).slice(0,20).map(r=>'<p><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.source)+'</a> — '+esc(r.text)+'</p>').join("")||"<p>No result updates yet. We check official pages daily.</p>";
 }).catch(()=>{});
