@@ -29,6 +29,8 @@ function regionOf(j){
   if(REGION_KEYS.includes(s))return s;
   return "Pakistan";
 }
+const FIELD_KW={"Nursing (BSN)":["bsn","bscn","nursing","nurse"],"MBBS / Doctor":["mbbs","doctor","medical officer"],"Pharmacy (Pharm-D)":["pharm"],"Physiotherapy (DPT)":["dpt","physiotherap"],"Engineering":["engineering","engineer","b.e","be "],"Computer / IT":["computer","software","information technology"," it "],"Business (BBA/MBA)":["bba","mba","business"],"Commerce (B.Com)":["b.com","commerce"],"Education (B.Ed)":["b.ed","education","teacher"],"Law (LLB)":["llb","law"],"Technical Diploma (DAE)":["diploma","dae","technician"],"LHV / Midwifery":["lhv","midwif"],"Agriculture":["agriculture"],"Accounting (CA/ACCA)":["acca","accounting","finance"]};
+function fieldMatch(j){if(!profile||!profile.field||profile.field==="General")return false;const kw=FIELD_KW[profile.field]||[];const t=((j.title||"")+" "+(j.qualificationNote||"")).toLowerCase();return kw.some(k=>t.includes(k));}
 function isMatch(j){
   if(!profile)return false;
   const qi=QUAL_ORDER.indexOf(profile.qualification),qj=QUAL_ORDER.indexOf(j.minQualification||"Primary");
@@ -151,7 +153,7 @@ $("jobs").onclick=e=>{
   marks[b.dataset.id]=marks[b.dataset.id]===b.dataset.mark?"":b.dataset.mark;
   localStorage.setItem("srd-marks",JSON.stringify(marks));render()};
 $("p-save").onclick=()=>{
-  profile={name:$("p-name").value.trim(),qualification:$("p-qual").value,age:parseInt($("p-age").value)||null,
+  profile={name:$("p-name").value.trim(),qualification:$("p-qual").value,field:$("p-field")?$("p-field").value:"General",age:parseInt($("p-age").value)||null,
     province:$("p-prov").value,district:$("p-dist").value.trim(),skills:$("p-skills").value.trim()};
   localStorage.setItem("srd-profile",JSON.stringify(profile));
   $("p-saved").textContent=t().profileSaved;render();notifyMatched();
@@ -165,7 +167,7 @@ $("clear-data").onclick=()=>{["srd-profile","srd-marks","srd-cv"].forEach(k=>loc
   profile=null;marks={};
   ["p-name","p-age","p-dist","p-skills","c-name","c-city","c-qual","c-skills","c-exp","c-phone","c-email"].forEach(id=>{if($(id))$(id).value=""});
   render();notifyMatched()};
-if(profile){$("p-name").value=profile.name||"";$("p-qual").value=profile.qualification||"Matric";
+if(profile){$("p-name").value=profile.name||"";$("p-qual").value=profile.qualification||"Matric";if($("p-field"))$("p-field").value=profile.field||"General";
   $("p-age").value=profile.age||"";$("p-prov").value=profile.province||"All Pakistan";
   $("p-dist").value=profile.district||"";$("p-skills").value=profile.skills||"";}
 try{const cv=JSON.parse(localStorage.getItem("srd-cv")||"{}");
