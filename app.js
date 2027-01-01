@@ -147,7 +147,7 @@ $("jobs").onclick=e=>{
   if(sh){const j=jobs.find(x=>String(x.id)===sh.dataset.share);
     if(j){const text=j.title+" — "+j.department+"\nLast date: "+fmtDate(j.lastDate)
       +"\nApply: "+(j.applyUrl||j.adPdfUrl||"")
-      +"\nSujag Rozgar Dost — Every Job, On Time\nhttps://sujagrozgardost.github.io/sujag-rozgar-dost/";
+      +"\nSujag Rozgar Dost — Every Job, On Time\nDownload Android App (APK): https://drive.google.com/file/d/1jWEAZK7T-vGDy_vg_OAcIT8urx2s6n-U/view?usp=drivesdk";
       if(navigator.share)navigator.share({title:j.title,text}).catch(()=>{});
       else window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");}
     return;}
