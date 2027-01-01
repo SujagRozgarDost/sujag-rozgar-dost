@@ -413,6 +413,13 @@
    "areaScope": "Balochistan",
    "jobType": "govt",
    "type": "generic_links"
+  },
+  {
+   "name": "Shaukat Khanum Karachi",
+   "url": "https://shaukatkhanum.org.pk/careers/",
+   "areaScope": "Sindh",
+   "jobType": "private",
+   "type": "generic_links"
   }
  ]
 }
