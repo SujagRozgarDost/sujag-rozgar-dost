@@ -9,6 +9,8 @@ ur:{tag:"Har Naukri, Waqt Par",total:"Tamam Naukriyan",govt:"Sarkari",priv:"Ghai
 };
 const REGION_KEYS=["All Pakistan","Federal","Sindh","Punjab","Khyber Pakhtunkhwa","Balochistan","Azad Kashmir","Gilgit-Baltistan"];
 const QUAL_ORDER=["Primary","Middle","Matric","Intermediate","Bachelor","Master"];
+const QUAL_LEVEL={"DAE Diploma":"Intermediate","LHV / Midwifery Diploma":"Intermediate","Bachelor (BA/BSc)":"Bachelor","BSN Nursing":"Bachelor","B.Ed":"Bachelor","B.Com":"Bachelor","BBA":"Bachelor","BS Computer Science / IT":"Bachelor","BE Engineering":"Bachelor","MBBS":"Bachelor","Pharm-D":"Bachelor","DPT":"Bachelor","LLB":"Bachelor","Master (MA/MSc)":"Master","MBA":"Master","M.Ed":"Master","MS / MPhil":"Master","PhD":"Master"};
+const QUAL_FIELD={"BSN Nursing":"Nursing (BSN)","B.Ed":"Education (B.Ed)","M.Ed":"Education (B.Ed)","B.Com":"Commerce (B.Com)","BBA":"Business (BBA/MBA)","MBA":"Business (BBA/MBA)","BS Computer Science / IT":"Computer / IT","BE Engineering":"Engineering","MBBS":"MBBS / Doctor","Pharm-D":"Pharmacy (Pharm-D)","DPT":"Physiotherapy (DPT)","LLB":"Law (LLB)","DAE Diploma":"Technical Diploma (DAE)","LHV / Midwifery Diploma":"LHV / Midwifery"};
 let lang=localStorage.getItem("srd-lang")||"en";
 let jobs=[],updated="",typeFilter="all",regionFilter="All Pakistan",query="",shown=20;
 let profile=JSON.parse(localStorage.getItem("srd-profile")||"null");
@@ -30,10 +32,10 @@ function regionOf(j){
   return "Pakistan";
 }
 const FIELD_KW={"Nursing (BSN)":["bsn","bscn","nursing","nurse"],"MBBS / Doctor":["mbbs","doctor","medical officer"],"Pharmacy (Pharm-D)":["pharm"],"Physiotherapy (DPT)":["dpt","physiotherap"],"Engineering":["engineering","engineer","b.e","be "],"Computer / IT":["computer","software","information technology"," it "],"Business (BBA/MBA)":["bba","mba","business"],"Commerce (B.Com)":["b.com","commerce"],"Education (B.Ed)":["b.ed","education","teacher"],"Law (LLB)":["llb","law"],"Technical Diploma (DAE)":["diploma","dae","technician"],"LHV / Midwifery":["lhv","midwif"],"Agriculture":["agriculture"],"Accounting (CA/ACCA)":["acca","accounting","finance"]};
-function fieldMatch(j){if(!profile||!profile.field||profile.field==="General")return false;const kw=FIELD_KW[profile.field]||[];const t=((j.title||"")+" "+(j.qualificationNote||"")).toLowerCase();return kw.some(k=>t.includes(k));}
+function fieldMatch(j){if(!profile)return false;const f=QUAL_FIELD[profile.qualification]||profile.field;if(!f||f==="General")return false;const kw=FIELD_KW[f]||[];const t=((j.title||"")+" "+(j.qualificationNote||"")).toLowerCase();return kw.some(k=>t.includes(k));}
 function isMatch(j){
   if(!profile)return false;
-  const qi=QUAL_ORDER.indexOf(profile.qualification),qj=QUAL_ORDER.indexOf(j.minQualification||"Primary");
+  const qi=QUAL_ORDER.indexOf(QUAL_LEVEL[profile.qualification]||profile.qualification),qj=QUAL_ORDER.indexOf(j.minQualification||"Primary");
   const qOk=qi>=0&&(qj<0||qi>=qj);
   const aOk=!profile.age||((!j.ageMin||profile.age>=j.ageMin)&&(!j.ageMax||profile.age<=j.ageMax));
   const distOk=profile.district&&(j.areaNote||"").toLowerCase().includes(profile.district.toLowerCase());
