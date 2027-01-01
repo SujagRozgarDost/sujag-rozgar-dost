@@ -206,9 +206,9 @@ function notifyMatched(force){
   const banner=document.getElementById("match-banner");
   if(banner){banner.style.display=matched.length?"block":"none";
     banner.textContent=matched.length?("🔔 "+L.notifBody(matched.length)+(closing?" "+L.notifClosing(closing):"")):"";}
-  if(!matched.length||!("Notification" in window)||Notification.permission!=="granted")return;
+  if(!profile||!matched.length||!("Notification" in window)||Notification.permission!=="granted")return;
   const today=new Date().toISOString().slice(0,10);
-  const key="srd-notified-"+today+"-"+matched.length;
+  const key="srd-notified-"+today;
   if(!force&&localStorage.getItem(key))return;localStorage.setItem(key,"1");
   const body=L.notifBody(matched.length)+(closing?" "+L.notifClosing(closing):"");
   if(navigator.serviceWorker&&navigator.serviceWorker.ready){
