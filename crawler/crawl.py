@@ -403,6 +403,41 @@ def main():
             kept.append(job)
             by_url.add(job["applyUrl"]); by_key.add(key)
             added += 1
+    EN_FIX = {
+        "har post ki tadad ad me nahi di gayi": "number of posts per title not given in the advertisement",
+        "KP ke tamam districts me posts": "Posts in all districts of KP",
+        "Punjab ke 17 districts": "17 districts of Punjab",
+        "Bachelor degree + kam az kam 2 saal banking tajurba": "Bachelor degree + at least 2 years banking experience",
+        "Khushhali Bank official careers portal ki listing, EngineerAlerts par report": "Khushhali Bank official careers portal listing, reported on EngineerAlerts",
+        "tajurba": "experience", "waghera": "etc.", "lazmi": "required",
+        "har post ki shart portal par hai": "each post requirement is on the portal",
+        "Lahore aur Islamabad": "Lahore and Islamabad",
+        "Sukkur ke liye": "for Sukkur",
+        "Har post ki qualification alag hai": "Each post has its own qualification",
+        "Har post ki shart alag hai": "Each post has its own requirement",
+        "fresh graduates bhi apply kar sakte hain": "fresh graduates may also apply",
+        "ya mutaliqa": "or related", "umar": "age", "saal": "years",
+        "ke tamam districts": "all districts", "ke liye": "for",
+        "ki scanned copies": "scanned copies", "jahan lazmi hai": "where required",
+        "SESSI ki official website": "SESSI official website",
+        "hospitals/circles me": "in hospitals/circles",
+        "cover letter ke saath": "with cover letter",
+        "Pithoro aur Kunri": "Pithoro and Kunri",
+        "Bachelor se Master tak, har post ki degree alag": "Bachelor to Master, each post has its own degree",
+        "Zyada tar technician posts": "Most technician posts",
+        "Sirf Punjab ke un districts ke domicile walo ke liye jahan posts hain": "Only for domicile holders of Punjab districts where posts are available",
+        "Junior Clerk sirf usi district ke domicile walo ke liye": "Junior Clerk only for domicile holders of that district",
+        "Programme Officer ke liye 4 saal tajurba": "4 years experience for Programme Officer",
+        "Development Studies me": "in Development Studies",
+        "corrigendum ke mutabiq": "as per corrigendum",
+        "relaxation categories ke liye 30 tak": "up to 30 for relaxation categories",
+    }
+    for job in kept:
+        for k, v in list(job.items()):
+            if isinstance(v, str):
+                for a, b in EN_FIX.items():
+                    v = v.replace(a, b)
+                job[k] = v
     kept.sort(key=lambda j: (j.get("lastDate") or "9999", j["title"]))
     out = {"updated": TODAY.isoformat(), "jobs": kept}
     JOBS.write_text(json.dumps(out, ensure_ascii=False, indent=1))
