@@ -193,6 +193,14 @@ def validate_job(job, body=""):
         return "title too long (description sentence, not a post name)"
     if title.endswith(".") and len(title) > 55:
         return "title is a description sentence, not a post name"
+    low=title.lower()
+    if "waghera" in low or "etc" in low or re.search(r"\d+\s+(contract\s+)?posts",low) or title.count(",")>=3:
+        return "grouped listing: split into individual posts, each with its own exact last date"
+    if low.startswith(("job summary","key responsibilities","job responsibilities","the application","basic ","relevant experience")):
+        return "section heading, not a post name"
+    for f in ("applyMethod","documents","fee"):
+        if re.search(r"\b(par|nahi|manga jaye|taleemi|karen|wahi upload)\b",job.get(f,"")):
+            return f"Roman Urdu in {f}: job details must be full English"
     if not job.get("lastDate"):
         return "no exact last date"
     if not (job.get("applyUrl") or job.get("adPdfUrl")):
