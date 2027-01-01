@@ -30,8 +30,22 @@ jobs:
             echo "No job changes today."
           else
             git commit -m "Daily jobs update from official sources"
-            git pull --rebase origin main || git rebase --abort
-            git push
+            # If main moved during the long crawl (e.g. a manual jobs.json
+            # fix), rebase onto it keeping this run's fresh jobs.json
+            # (-X theirs = the commit being replayed during rebase).
+            # Retry a few times in case main moves again mid-push.
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git rebase -X theirs origin/main || { git rebase --abort; exit 1; }
+              if git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" = "3" ]; then
+                echo "Push failed after 3 attempts."
+                exit 1
+              fi
+              sleep 10
+            done
           fi
 
       - name: Open an issue if the crawler fails
