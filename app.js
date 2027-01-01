@@ -278,3 +278,5 @@ if($("share-app"))$("share-app").onclick=async()=>{const t="SUJAG ROZGAR DOST â€
 fetch("results.json").then(r=>r.json()).then(d=>{
  const el=$("results-list"); if(el) el.innerHTML=(d.results||[]).slice(0,20).map(r=>'<p><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.source)+'</a> â€” '+esc(r.text)+'</p>').join("")||"<p>No result updates yet. We check official pages daily.</p>";
 }).catch(()=>{});
+
+if($("notif-off"))$("notif-off").onclick=()=>{localStorage.setItem("srd-notif-off","1");$("notif-status").textContent="Notifications disabled";};
