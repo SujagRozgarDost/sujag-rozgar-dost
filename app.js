@@ -33,8 +33,24 @@ function regionOf(j){
 }
 const FIELD_KW={"Nursing (BSN)":["bsn","bscn","nursing","nurse"],"MBBS / Doctor":["mbbs","doctor","medical officer"],"Pharmacy (Pharm-D)":["pharm"],"Physiotherapy (DPT)":["dpt","physiotherap"],"Engineering":["engineering","engineer","b.e","be "],"Computer / IT":["computer","software","information technology"," it "],"Business (BBA/MBA)":["bba","mba","business"],"Commerce (B.Com)":["b.com","commerce"],"Education (B.Ed)":["b.ed","education","teacher"],"Law (LLB)":["llb","law"],"Technical Diploma (DAE)":["diploma","dae","technician"],"LHV / Midwifery":["lhv","midwif"],"Agriculture":["agriculture"],"Accounting (CA/ACCA)":["acca","accounting","finance"]};
 function fieldMatch(j){if(!profile)return false;const f=QUAL_FIELD[profile.qualification]||profile.field;if(!f||f==="General")return false;const kw=FIELD_KW[f]||[];const t=((j.title||"")+" "+(j.qualificationNote||"")).toLowerCase();return kw.some(k=>t.includes(k));}
+function jobField(j){
+  const t=((j.title||"")+" "+(j.qualificationNote||"")).toLowerCase();
+  if(/mbbs|fcps|medical officer/.test(t))return "MBBS / Doctor";
+  if(/pharm-d|pharmacist/.test(t))return "Pharmacy (Pharm-D)";
+  if(/bsn|bscn|nursing|head nurse|staff nurse/.test(t))return "Nursing (BSN)";
+  if(/\bdpt\b|physiotherap/.test(t))return "Physiotherapy (DPT)";
+  if(/\bllb\b/.test(t))return "Law (LLB)";
+  if(/b\.ed|m\.ed/.test(t))return "Education (B.Ed)";
+  if(/midwif|\blhv\b/.test(t))return "LHV / Midwifery";
+  return null;
+}
 function isMatch(j){
   if(!profile)return false;
+  // Field rule: a job that needs a specific degree (MBBS, BSN, Pharm-D...)
+  // matches ONLY a user with that same degree. A Bachelor in another
+  // field never matches an MBBS job.
+  const jf=jobField(j), uf=QUAL_FIELD[profile.qualification]||profile.field;
+  if(jf&&uf!==jf)return false;
   const qi=QUAL_ORDER.indexOf(QUAL_LEVEL[profile.qualification]||profile.qualification),qj=QUAL_ORDER.indexOf(j.minQualification||"Primary");
   const qOk=qi>=0&&(qj<0||qi>=qj);
   const aOk=!profile.age||((!j.ageMin||profile.age>=j.ageMin)&&(!j.ageMax||profile.age<=j.ageMax));
@@ -42,6 +58,10 @@ function isMatch(j){
   // Domicile rule: a Badin (Sindh) user matches Sindh + Federal jobs only.
   // Another province's job (e.g. Balochistan) is NOT matched; it only shows
   // when the user taps that province filter or All Jobs.
+  // District rule: a "X Based" job (e.g. Tharparkar Based) matches only
+  // users whose district is X. Other jobs match by province + Federal.
+  const based=/([A-Za-z ]+?) Based\b/.exec(j.title||"");
+  if(based&&profile.district&&based[1].trim().toLowerCase()!==profile.district.toLowerCase())return false;
   const rOk=distOk||!profile.province||profile.province==="All Pakistan"
     ||regionOf(j)===profile.province||regionOf(j)==="Federal";
   return qOk&&aOk&&rOk;
