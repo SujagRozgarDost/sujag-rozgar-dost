@@ -32,3 +32,8 @@ Indeed is a signal only, never a source. If a new employer/department is
 spotted there, find its official website, add that official source to
 sources.json/institutions.json, and take jobs only from the official page.
 No Indeed listing, link, or detail ever enters jobs.json.
+
+## No-mistakes rule (2027-01-01)
+- Every post is its own listing with its own exact last date from the official page, even when the apply page is shared. Grouped listings ("waghera", "33 posts") are rejected by the validation gate.
+- Job details are full English; Roman Urdu in applyMethod/documents/fee is rejected.
+- Section headings (Job Summary, Key Responsibilities) are not post names.
