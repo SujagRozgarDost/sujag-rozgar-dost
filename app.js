@@ -206,15 +206,7 @@ function notifyMatched(force){
   const banner=document.getElementById("match-banner");
   if(banner){banner.style.display=matched.length?"block":"none";
     banner.textContent=matched.length?("🔔 "+L.notifBody(matched.length)+(closing?" "+L.notifClosing(closing):"")):"";}
-  if(!profile||!matched.length||!("Notification" in window)||Notification.permission!=="granted")return;
-  const today=new Date().toISOString().slice(0,10);
-  const key="srd-notified-"+today;
-  if(!force&&localStorage.getItem(key))return;localStorage.setItem(key,"1");
-  const body=L.notifBody(matched.length)+(closing?" "+L.notifClosing(closing):"");
-  if(navigator.serviceWorker&&navigator.serviceWorker.ready){
-    navigator.serviceWorker.ready.then(r=>r.showNotification(L.notifTitle,{body,icon:"logo.png",badge:"icon-192.png",tag:"srd-matched"})).catch(()=>{try{new Notification(L.notifTitle,{body,icon:"logo.png"})}catch(e){}});
-  }else{try{new Notification(L.notifTitle,{body,icon:"logo.png"})}catch(e){}}
-}
+  }
 
 // Subscribe this phone for daily closed-app push (no personal data sent)
 async function subscribePush(){
