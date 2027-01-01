@@ -50,7 +50,11 @@ function isMatch(j){
   // matches ONLY a user with that same degree. A Bachelor in another
   // field never matches an MBBS job.
   const jf=jobField(j), uf=QUAL_FIELD[profile.qualification]||profile.field;
-  if(jf&&uf!==jf)return false;
+  if(jf&&uf!==jf){
+    const deg=(profile.degree||"").toLowerCase();
+    const kw=FIELD_KW[jf]||[];
+    if(!deg||!kw.some(k=>deg.includes(k.trim())))return false;
+  }
   const qi=QUAL_ORDER.indexOf(QUAL_LEVEL[profile.qualification]||profile.qualification),qj=QUAL_ORDER.indexOf(j.minQualification||"Primary");
   const qOk=qi>=0&&(qj<0||qi>=qj);
   const aOk=!profile.age||((!j.ageMin||profile.age>=j.ageMin)&&(!j.ageMax||profile.age<=j.ageMax));
@@ -175,7 +179,7 @@ $("jobs").onclick=e=>{
   marks[b.dataset.id]=marks[b.dataset.id]===b.dataset.mark?"":b.dataset.mark;
   localStorage.setItem("srd-marks",JSON.stringify(marks));render()};
 $("p-save").onclick=()=>{
-  profile={name:$("p-name").value.trim(),qualification:$("p-qual").value,field:$("p-field")?$("p-field").value:"General",age:parseInt($("p-age").value)||null,
+  profile={name:$("p-name").value.trim(),qualification:$("p-qual").value,field:$("p-field")?$("p-field").value:"General",degree:$("p-degree")?$("p-degree").value.trim():"",age:parseInt($("p-age").value)||null,
     province:$("p-prov").value,district:$("p-dist").value.trim(),skills:$("p-skills").value.trim()};
   localStorage.setItem("srd-profile",JSON.stringify(profile));
   $("p-saved").textContent=t().profileSaved;render();notifyMatched();
@@ -189,7 +193,7 @@ $("clear-data").onclick=()=>{["srd-profile","srd-marks","srd-cv"].forEach(k=>loc
   profile=null;marks={};
   ["p-name","p-age","p-dist","p-skills","c-name","c-city","c-qual","c-skills","c-exp","c-phone","c-email"].forEach(id=>{if($(id))$(id).value=""});
   render();notifyMatched()};
-if(profile){$("p-name").value=profile.name||"";$("p-qual").value=profile.qualification||"Matric";if($("p-field"))$("p-field").value=profile.field||"General";
+if(profile){$("p-name").value=profile.name||"";$("p-qual").value=profile.qualification||"Matric";if($("p-field"))$("p-field").value=profile.field||"General";if($("p-degree"))$("p-degree").value=profile.degree||"";
   $("p-age").value=profile.age||"";$("p-prov").value=profile.province||"All Pakistan";
   $("p-dist").value=profile.district||"";$("p-skills").value=profile.skills||"";}
 try{const cv=JSON.parse(localStorage.getItem("srd-cv")||"{}");
