@@ -285,3 +285,5 @@ async function subscribeFirebasePush(){
     return true;
   }catch(e){window.__pushErr=(e&&e.code||"")+" "+((e&&e.message)||e);return false;}
 }
+
+$("share-app").onclick=async()=>{const t="SUJAG ROZGAR DOST — Every Job, On Time. Government + Private jobs, official sources only, no CNIC. https://sujagrozgardost.github.io/sujag-rozgar-dost/";if(navigator.share){try{await navigator.share({title:"Sujag Rozgar Dost",text:t,url:"https://sujagrozgardost.github.io/sujag-rozgar-dost/"})}catch(e){}}else{window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}};
