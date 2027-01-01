@@ -110,7 +110,7 @@ function render(){try{renderPrep()}catch(e){}
   $("l-cvname").textContent=L.cvName;$("l-cvcity").textContent=L.cvCity;$("l-cvqual").textContent=L.cvQual;
   $("l-cvskills").textContent=L.cvSkills;$("l-cvexp").textContent=L.cvExp;$("l-cvphone").textContent=L.cvPhone;$("l-cvemail").textContent=L.cvEmail;
   $("cv-copy").textContent=L.cvCopy;$("cv-print").textContent=L.cvPrint;
-  $("s-notif").textContent=L.notif;$("notif-enable").textContent=L.notifEnable;$("notif-test").textContent=L.notifTest;
+  $("s-notif").textContent=L.notif;$("notif-enable").textContent=L.notifEnable;
   $("l-remind").textContent=L.remind;$("notif-note").textContent=L.notifNote;
   $("s-sources").textContent=L.sources;$("sources-text").textContent=L.sourcesText;
   $("clear-data").textContent=L.clear;
