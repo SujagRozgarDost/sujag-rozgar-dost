@@ -48,7 +48,7 @@
    "verified": true
   },
   {
-   "id": 55,
+   "id": 9000001,
    "title": "Manager Internal Audit",
    "department": "Pakistan Software Export Board (PSEB)",
    "jobType": "govt",
@@ -94,7 +94,7 @@
    "verified": true
   },
   {
-   "id": 55,
+   "id": 9000002,
    "title": "Support Staff (PPS-4)",
    "department": "Pakistan Software Export Board (PSEB)",
    "jobType": "govt",
@@ -158,8 +158,8 @@
    "adPdfUrl": null,
    "lastDate": "2027-01-03",
    "postedAt": "2026-12-30",
-   "sourceName": "KP Police ETEA advertisement INF(P)5861/26, mycareers.pk reported on (30 Dec 2026 check)",
-   "sourceUrl": "https://mycareers.pk/job-ads/recruitment-of-constable-bps-07-in-khyber-pakhtunkhwa-police-jobs-56156.html",
+   "sourceName": "KP Police ETEA advertisement INF(P)5861/26; apply on the official ETEA portal",
+   "sourceUrl": "https://etea.online/",
    "verified": true
   },
   {
@@ -388,8 +388,8 @@
    "adPdfUrl": null,
    "lastDate": "2027-01-03",
    "postedAt": "2026-12-30",
-   "sourceName": "Khushhali Bank official careers portal listing, EngineerAlerts reported on (30 Dec 2026 check)",
-   "sourceUrl": "https://engineeralerts.com/bank-jobs/khushhali-bank-jobs/",
+   "sourceName": "Khushhali Microfinance Bank official careers portal listing",
+   "sourceUrl": "https://careers.accelerec.com/career/Khushali-Microfinance-Bank",
    "verified": true
   },
   {
@@ -697,12 +697,12 @@
    "department": "SIUT — Sindh Institute of Urology and Transplantation (Private / not-for-profit)",
    "jobType": "private",
    "areaScope": "Sindh",
-   "areaNote": "Karachi centres; Nursing/Radiology/Lab/Engineering posts for Sukkur",
+   "areaNote": "Sukkur",
    "minQualification": "Matric",
-   "qualificationNote": "See the official SIUT advertisement for the exact qualification for this post",
+   "qualificationNote": "Diploma in Electrical or equivalent preferred; valid Wireman licence required; 2-5 years of electrical maintenance experience, preferably in hospitals or large facilities",
    "ageMin": null,
    "ageMax": null,
-   "posts": "19 post titles (number of posts per title not given in the advertisement)",
+   "posts": "Number of posts not given in the advertisement",
    "fee": "No fee",
    "documents": "Resume, educational/technical certificates, registration (where required)",
    "applyMethod": "Apply online on the SIUT official careers page siut.org/join-us/careers, or email your resume with the post name clearly written",
@@ -710,22 +710,22 @@
    "adPdfUrl": null,
    "lastDate": "2027-01-04",
    "postedAt": "2026-12-30",
-   "sourceName": "Dawn ad 20 Dec 2026, ilmia.pk reported on (30 Dec 2026 check)",
-   "sourceUrl": "https://ilmia.pk/siut-jobs-2026-doctors-staff-nurse-technicians-karachi-sukkur-apply-by-4-january/",
+   "sourceName": "SIUT advertisement in Dawn, 20 Dec 2026; apply on the SIUT official careers page",
+   "sourceUrl": "https://siut.org/join-us/careers",
    "verified": true
   },
   {
-   "id": 49,
+   "id": 9000003,
    "title": "Kitchen Attendant",
    "department": "SIUT — Sindh Institute of Urology and Transplantation (Private / not-for-profit)",
    "jobType": "private",
    "areaScope": "Sindh",
    "areaNote": "Karachi centres; Nursing/Radiology/Lab/Engineering posts for Sukkur",
    "minQualification": "Matric",
-   "qualificationNote": "Plumber/Kitchen Attendant: Matric + experience. Phlebotomist: Intermediate + 1-2 years blood bank experience. Technicians: Sindh Medical Faculty diploma + experience. Staff Nurse and Doctor posts are also in the same advertisement",
+   "qualificationNote": "Matric + experience",
    "ageMin": null,
    "ageMax": null,
-   "posts": "19 post titles (number of posts per title not given in the advertisement)",
+   "posts": "Number of posts not given in the advertisement",
    "fee": "No fee",
    "documents": "Resume, educational/technical certificates, registration (where required)",
    "applyMethod": "Apply online on the SIUT official careers page siut.org/join-us/careers, or email your resume with the post name clearly written",
@@ -733,8 +733,8 @@
    "adPdfUrl": null,
    "lastDate": "2027-01-04",
    "postedAt": "2026-12-30",
-   "sourceName": "Dawn ad 20 Dec 2026, ilmia.pk reported on (30 Dec 2026 check)",
-   "sourceUrl": "https://ilmia.pk/siut-jobs-2026-doctors-staff-nurse-technicians-karachi-sukkur-apply-by-4-january/",
+   "sourceName": "SIUT advertisement in Dawn, 20 Dec 2026; apply on the SIUT official careers page",
+   "sourceUrl": "https://siut.org/join-us/careers",
    "verified": true
   },
   {
@@ -830,17 +830,17 @@
    "verified": true
   },
   {
-   "id": 49,
+   "id": 9000004,
    "title": "Phlebotomist",
    "department": "SIUT — Sindh Institute of Urology and Transplantation (Private / not-for-profit)",
    "jobType": "private",
    "areaScope": "Sindh",
-   "areaNote": "Karachi centres; Nursing/Radiology/Lab/Engineering posts for Sukkur",
+   "areaNote": "Sukkur",
    "minQualification": "Intermediate",
-   "qualificationNote": "Plumber/Kitchen Attendant: Matric + experience. Phlebotomist: Intermediate + 1-2 years blood bank experience. Technicians: Sindh Medical Faculty diploma + experience. Staff Nurse and Doctor posts are also in the same advertisement",
+   "qualificationNote": "Minimum Intermediate; 1-2 years of experience in a blood bank laboratory as a Phlebotomist",
    "ageMin": null,
    "ageMax": null,
-   "posts": "19 post titles (number of posts per title not given in the advertisement)",
+   "posts": "Number of posts not given in the advertisement",
    "fee": "No fee",
    "documents": "Resume, educational/technical certificates, registration (where required)",
    "applyMethod": "Apply online on the SIUT official careers page siut.org/join-us/careers, or email your resume with the post name clearly written",
@@ -848,8 +848,8 @@
    "adPdfUrl": null,
    "lastDate": "2027-01-04",
    "postedAt": "2026-12-30",
-   "sourceName": "Dawn ad 20 Dec 2026, ilmia.pk reported on (30 Dec 2026 check)",
-   "sourceUrl": "https://ilmia.pk/siut-jobs-2026-doctors-staff-nurse-technicians-karachi-sukkur-apply-by-4-january/",
+   "sourceName": "SIUT advertisement in Dawn, 20 Dec 2026; apply on the SIUT official careers page",
+   "sourceUrl": "https://siut.org/join-us/careers",
    "verified": true
   },
   {
@@ -876,17 +876,17 @@
    "verified": true
   },
   {
-   "id": 49,
+   "id": 9000005,
    "title": "Plumber",
    "department": "SIUT — Sindh Institute of Urology and Transplantation (Private / not-for-profit)",
    "jobType": "private",
    "areaScope": "Sindh",
-   "areaNote": "Karachi centres; Nursing/Radiology/Lab/Engineering posts for Sukkur",
+   "areaNote": "Sukkur",
    "minQualification": "Matric",
-   "qualificationNote": "Plumber/Kitchen Attendant: Matric + experience. Phlebotomist: Intermediate + 1-2 years blood bank experience. Technicians: Sindh Medical Faculty diploma + experience. Staff Nurse and Doctor posts are also in the same advertisement",
+   "qualificationNote": "Minimum Matriculation, equivalent technical certification preferred; 2-5 years of plumbing maintenance experience, preferably in hospitals or large facilities",
    "ageMin": null,
    "ageMax": null,
-   "posts": "19 post titles (number of posts per title not given in the advertisement)",
+   "posts": "Number of posts not given in the advertisement",
    "fee": "No fee",
    "documents": "Resume, educational/technical certificates, registration (where required)",
    "applyMethod": "Apply online on the SIUT official careers page siut.org/join-us/careers, or email your resume with the post name clearly written",
@@ -894,8 +894,8 @@
    "adPdfUrl": null,
    "lastDate": "2027-01-04",
    "postedAt": "2026-12-30",
-   "sourceName": "Dawn ad 20 Dec 2026, ilmia.pk reported on (30 Dec 2026 check)",
-   "sourceUrl": "https://ilmia.pk/siut-jobs-2026-doctors-staff-nurse-technicians-karachi-sukkur-apply-by-4-january/",
+   "sourceName": "SIUT advertisement in Dawn, 20 Dec 2026; apply on the SIUT official careers page",
+   "sourceUrl": "https://siut.org/join-us/careers",
    "verified": true
   },
   {
@@ -968,17 +968,17 @@
    "verified": true
   },
   {
-   "id": 49,
+   "id": 9000006,
    "title": "Technicians",
    "department": "SIUT — Sindh Institute of Urology and Transplantation (Private / not-for-profit)",
    "jobType": "private",
    "areaScope": "Sindh",
-   "areaNote": "Karachi centres; Nursing/Radiology/Lab/Engineering posts for Sukkur",
+   "areaNote": "Sukkur (Radiology/Laboratory)",
    "minQualification": "Intermediate",
-   "qualificationNote": "Plumber/Kitchen Attendant: Matric + experience. Phlebotomist: Intermediate + 1-2 years blood bank experience. Technicians: Sindh Medical Faculty diploma + experience. Staff Nurse and Doctor posts are also in the same advertisement",
+   "qualificationNote": "One-year Sindh Medical Faculty diploma in the relevant technology (X-Ray / CT Scan / Laboratory) + 1-2 years of experience in the department",
    "ageMin": null,
    "ageMax": null,
-   "posts": "19 post titles (number of posts per title not given in the advertisement)",
+   "posts": "Number of posts not given in the advertisement",
    "fee": "No fee",
    "documents": "Resume, educational/technical certificates, registration (where required)",
    "applyMethod": "Apply online on the SIUT official careers page siut.org/join-us/careers, or email your resume with the post name clearly written",
@@ -986,8 +986,8 @@
    "adPdfUrl": null,
    "lastDate": "2027-01-04",
    "postedAt": "2026-12-30",
-   "sourceName": "Dawn ad 20 Dec 2026, ilmia.pk reported on (30 Dec 2026 check)",
-   "sourceUrl": "https://ilmia.pk/siut-jobs-2026-doctors-staff-nurse-technicians-karachi-sukkur-apply-by-4-january/",
+   "sourceName": "SIUT advertisement in Dawn, 20 Dec 2026; apply on the SIUT official careers page",
+   "sourceUrl": "https://siut.org/join-us/careers",
    "verified": true
   },
   {
@@ -1037,7 +1037,7 @@
    "verified": true
   },
   {
-   "id": 55,
+   "id": 9000007,
    "title": "Assistant (BPS-15)",
    "department": "District Health Office Islamabad — Ministry of National Health Services (Federal)",
    "jobType": "govt",
@@ -1060,7 +1060,7 @@
    "verified": true
   },
   {
-   "id": 55,
+   "id": 9000008,
    "title": "Aya/Female Helper (BPS-01)",
    "department": "District Health Office Islamabad — Ministry of National Health Services (Federal)",
    "jobType": "govt",
@@ -1090,10 +1090,10 @@
    "areaScope": "Gilgit-Baltistan",
    "areaNote": "Gilgit, Gilgit-Baltistan Civil Secretariat",
    "minQualification": "Intermediate",
-   "qualificationNote": "Each post has its own qualification; Gilgit-Baltistan domicile required; age up to 40 (corrigendum)",
+   "qualificationNote": "Intermediate; Gilgit-Baltistan domicile required; age up to 40 (corrigendum)",
    "ageMin": null,
    "ageMax": 40,
-   "posts": "18 posts (9 categories; Labour Inspector 9)",
+   "posts": "Part of 18 posts in 9 categories, Mines, Industries, Commerce & Labor Department, Gilgit-Baltistan",
    "fee": "Only the fee shown on the GBTS portal",
    "documents": "Educational certificates, domicile — whatever the GBTS portal asks for",
    "applyMethod": "Apply online only on the GBTS official portal gbts.pmrugb.gov.pk",
@@ -1101,8 +1101,8 @@
    "adPdfUrl": null,
    "lastDate": "2027-01-06",
    "postedAt": "2026-12-30",
-   "sourceName": "GB Mines/Industries ad + Corrigendum IDGB 729/26, jobsleap reported on (30 Dec 2026 check)",
-   "sourceUrl": "https://jobsleap.com/mines-industries-commerce-labor-department-gilgit-baltistan-jobs/",
+   "sourceName": "Gilgit-Baltistan Mines, Industries, Commerce & Labor Department advertisement + Corrigendum IDGB 729/26; apply on the official GBTS portal",
+   "sourceUrl": "https://gbts.pmrugb.gov.pk",
    "verified": true
   },
   {
@@ -1124,12 +1124,12 @@
    "adPdfUrl": null,
    "lastDate": "2027-01-06",
    "postedAt": "2026-12-30",
-   "sourceName": "GB Finance Department ad + Corrigendum IDGB 728/26, jobsleap reported on (30 Dec 2026 check)",
-   "sourceUrl": "https://jobsleap.com/finance-department-gilgit-baltistan-jobs/",
+   "sourceName": "Gilgit-Baltistan Finance Department advertisement + Corrigendum IDGB 728/26; apply on the official GBTS portal",
+   "sourceUrl": "https://gbts.pmrugb.gov.pk",
    "verified": true
   },
   {
-   "id": 55,
+   "id": 9000009,
    "title": "Driver (BPS-04)",
    "department": "District Health Office Islamabad — Ministry of National Health Services (Federal)",
    "jobType": "govt",
@@ -1152,7 +1152,7 @@
    "verified": true
   },
   {
-   "id": 55,
+   "id": 9000010,
    "title": "Fog Machine Operator (BPS-05)",
    "department": "District Health Office Islamabad — Ministry of National Health Services (Federal)",
    "jobType": "govt",
@@ -1175,17 +1175,17 @@
    "verified": true
   },
   {
-   "id": 58,
+   "id": 9000011,
    "title": "Labour Inspector",
    "department": "Mines, Industries, Commerce & Labor Department, Gilgit-Baltistan",
    "jobType": "govt",
    "areaScope": "Gilgit-Baltistan",
    "areaNote": "Gilgit, Gilgit-Baltistan Civil Secretariat",
    "minQualification": "Intermediate",
-   "qualificationNote": "Each post has its own qualification; Gilgit-Baltistan domicile required; age up to 40 (corrigendum)",
+   "qualificationNote": "Intermediate; Gilgit-Baltistan domicile required; age up to 40 (corrigendum)",
    "ageMin": null,
    "ageMax": 40,
-   "posts": "18 posts (9 categories; Labour Inspector 9)",
+   "posts": "9 posts",
    "fee": "Only the fee shown on the GBTS portal",
    "documents": "Educational certificates, domicile — whatever the GBTS portal asks for",
    "applyMethod": "Apply online only on the GBTS official portal gbts.pmrugb.gov.pk",
@@ -1193,12 +1193,12 @@
    "adPdfUrl": null,
    "lastDate": "2027-01-06",
    "postedAt": "2026-12-30",
-   "sourceName": "GB Mines/Industries ad + Corrigendum IDGB 729/26, jobsleap reported on (30 Dec 2026 check)",
-   "sourceUrl": "https://jobsleap.com/mines-industries-commerce-labor-department-gilgit-baltistan-jobs/",
+   "sourceName": "Gilgit-Baltistan Mines, Industries, Commerce & Labor Department advertisement + Corrigendum IDGB 729/26; apply on the official GBTS portal",
+   "sourceUrl": "https://gbts.pmrugb.gov.pk",
    "verified": true
   },
   {
-   "id": 55,
+   "id": 9000012,
    "title": "Lady Health Worker (BPS-05)",
    "department": "District Health Office Islamabad — Ministry of National Health Services (Federal)",
    "jobType": "govt",
@@ -1221,7 +1221,7 @@
    "verified": true
   },
   {
-   "id": 55,
+   "id": 9000013,
    "title": "Lower Division Clerk (BPS-11)",
    "department": "District Health Office Islamabad — Ministry of National Health Services (Federal)",
    "jobType": "govt",
@@ -1290,7 +1290,7 @@
    "verified": true
   },
   {
-   "id": 57,
+   "id": 9000014,
    "title": "Network Administrator",
    "department": "Finance Department, Gilgit-Baltistan Civil Secretariat",
    "jobType": "govt",
@@ -1308,8 +1308,8 @@
    "adPdfUrl": null,
    "lastDate": "2027-01-06",
    "postedAt": "2026-12-30",
-   "sourceName": "GB Finance Department ad + Corrigendum IDGB 728/26, jobsleap reported on (30 Dec 2026 check)",
-   "sourceUrl": "https://jobsleap.com/finance-department-gilgit-baltistan-jobs/",
+   "sourceName": "Gilgit-Baltistan Finance Department advertisement + Corrigendum IDGB 728/26; apply on the official GBTS portal",
+   "sourceUrl": "https://gbts.pmrugb.gov.pk",
    "verified": true
   },
   {
@@ -1359,7 +1359,7 @@
    "verified": true
   },
   {
-   "id": 55,
+   "id": 9000015,
    "title": "Statistical Assistant (BPS-15)",
    "department": "District Health Office Islamabad — Ministry of National Health Services (Federal)",
    "jobType": "govt",
@@ -1382,7 +1382,7 @@
    "verified": true
   },
   {
-   "id": 55,
+   "id": 9000016,
    "title": "Steno Typist (BPS-14)",
    "department": "District Health Office Islamabad — Ministry of National Health Services (Federal)",
    "jobType": "govt",
@@ -1428,7 +1428,7 @@
    "verified": true
   },
   {
-   "id": 57,
+   "id": 9000017,
    "title": "System Engineer",
    "department": "Finance Department, Gilgit-Baltistan Civil Secretariat",
    "jobType": "govt",
@@ -1446,22 +1446,22 @@
    "adPdfUrl": null,
    "lastDate": "2027-01-06",
    "postedAt": "2026-12-30",
-   "sourceName": "GB Finance Department ad + Corrigendum IDGB 728/26, jobsleap reported on (30 Dec 2026 check)",
-   "sourceUrl": "https://jobsleap.com/finance-department-gilgit-baltistan-jobs/",
+   "sourceName": "Gilgit-Baltistan Finance Department advertisement + Corrigendum IDGB 728/26; apply on the official GBTS portal",
+   "sourceUrl": "https://gbts.pmrugb.gov.pk",
    "verified": true
   },
   {
-   "id": 58,
+   "id": 9000018,
    "title": "Web Assistant",
    "department": "Mines, Industries, Commerce & Labor Department, Gilgit-Baltistan",
    "jobType": "govt",
    "areaScope": "Gilgit-Baltistan",
    "areaNote": "Gilgit, Gilgit-Baltistan Civil Secretariat",
    "minQualification": "Intermediate",
-   "qualificationNote": "Each post has its own qualification; Gilgit-Baltistan domicile required; age up to 40 (corrigendum)",
+   "qualificationNote": "Intermediate; Gilgit-Baltistan domicile required; age up to 40 (corrigendum)",
    "ageMin": null,
    "ageMax": 40,
-   "posts": "18 posts (9 categories; Labour Inspector 9)",
+   "posts": "Part of 18 posts in 9 categories, Mines, Industries, Commerce & Labor Department, Gilgit-Baltistan",
    "fee": "Only the fee shown on the GBTS portal",
    "documents": "Educational certificates, domicile — whatever the GBTS portal asks for",
    "applyMethod": "Apply online only on the GBTS official portal gbts.pmrugb.gov.pk",
@@ -1469,8 +1469,8 @@
    "adPdfUrl": null,
    "lastDate": "2027-01-06",
    "postedAt": "2026-12-30",
-   "sourceName": "GB Mines/Industries ad + Corrigendum IDGB 729/26, jobsleap reported on (30 Dec 2026 check)",
-   "sourceUrl": "https://jobsleap.com/mines-industries-commerce-labor-department-gilgit-baltistan-jobs/",
+   "sourceName": "Gilgit-Baltistan Mines, Industries, Commerce & Labor Department advertisement + Corrigendum IDGB 729/26; apply on the official GBTS portal",
+   "sourceUrl": "https://gbts.pmrugb.gov.pk",
    "verified": true
   },
   {
@@ -1607,8 +1607,8 @@
    "adPdfUrl": null,
    "lastDate": "2027-01-08",
    "postedAt": "2026-12-30",
-   "sourceName": "Khushhali Bank official careers portal listing, EngineerAlerts reported on (30 Dec 2026 check)",
-   "sourceUrl": "https://engineeralerts.com/bank-jobs/khushhali-bank-jobs/",
+   "sourceName": "Khushhali Microfinance Bank official careers portal listing",
+   "sourceUrl": "https://careers.accelerec.com/career/Khushali-Microfinance-Bank",
    "verified": true
   },
   {
@@ -1734,42 +1734,42 @@
    "areaScope": "Sindh",
    "areaNote": "Hyderabad",
    "minQualification": "Bachelor",
-   "qualificationNote": "Bachelor degree in Education / Social Sciences / Development Studies; 4 years experience required",
+   "qualificationNote": "Bachelor's degree in Education, Social Sciences, Development Studies or a related field, with at least four years of relevant experience",
    "ageMin": null,
    "ageMax": 45,
    "posts": "1 post",
    "fee": "No fee — an NGO never asks for a shortlisting fee",
    "documents": "CV, cover letter, degree, experience certificates",
    "applyMethod": "Apply online on the BrightSpyre portal Sindh Community Foundation listings, with cover letter",
-   "applyUrl": "https://www.brightspyre.com/jobs/jid/61914",
+   "applyUrl": "https://acp.brightspyre.com/jobs/ywnb_IGsUj5BZQwqrUaaDZGpIbwp",
    "adPdfUrl": null,
    "lastDate": "2027-01-10",
    "postedAt": "2026-12-30",
-   "sourceName": "BrightSpyre listings (23 Dec 2026 posted), niams.pk reported on (30 Dec 2026 check)",
-   "sourceUrl": "https://niams.pk/job/sindh-community-foundation-jobs-2026-in-hyderabad-and-umerkot-programme-officer-and-2-social-organizer-posts-apply-by-10-january-2027/",
+   "sourceName": "Sindh Community Foundation listing on BrightSpyre (posted 23 Dec 2026)",
+   "sourceUrl": "https://acp.brightspyre.com/jobs/ywnb_IGsUj5BZQwqrUaaDZGpIbwp",
    "verified": true
   },
   {
-   "id": 48,
+   "id": 9000019,
    "title": "Social Organizer (Umerkot)",
    "department": "Sindh Community Foundation — NGO (Private)",
    "jobType": "private",
    "areaScope": "Sindh",
    "areaNote": "Pithoro and Kunri, District Umerkot",
    "minQualification": "Bachelor",
-   "qualificationNote": "Bachelor degree in Education / Social Sciences / Development Studies; experience required",
+   "qualificationNote": "Bachelor's degree in Social Sciences, Education or a related field, with at least two years of experience in community mobilization, education outreach or related fieldwork",
    "ageMin": null,
-   "ageMax": 45,
+   "ageMax": 35,
    "posts": "2 posts",
    "fee": "No fee — an NGO never asks for a shortlisting fee",
    "documents": "CV, cover letter, degree, experience certificates",
    "applyMethod": "Apply online on the BrightSpyre portal Sindh Community Foundation listings, with cover letter",
-   "applyUrl": "https://www.brightspyre.com/jobs/jid/61914",
+   "applyUrl": "https://acp.brightspyre.com/jobs/ywnb_IGsUj5BZQwqrUaaDZGpIbwv",
    "adPdfUrl": null,
    "lastDate": "2027-01-10",
    "postedAt": "2026-12-30",
-   "sourceName": "BrightSpyre listings (23 Dec 2026 posted), niams.pk reported on (30 Dec 2026 check)",
-   "sourceUrl": "https://niams.pk/job/sindh-community-foundation-jobs-2026-in-hyderabad-and-umerkot-programme-officer-and-2-social-organizer-posts-apply-by-10-january-2027/",
+   "sourceName": "Sindh Community Foundation listing on BrightSpyre (posted 23 Dec 2026)",
+   "sourceUrl": "https://acp.brightspyre.com/jobs/ywnb_IGsUj5BZQwqrUaaDZGpIbwv",
    "verified": true
   },
   {
@@ -2964,12 +2964,12 @@
    "adPdfUrl": "https://punjabpolice.gov.pk/system/files/Add_job.pdf",
    "lastDate": "2027-01-18",
    "postedAt": "2026-12-30",
-   "sourceName": "PakRoz verified listings (30 Dec 2026 check)",
-   "sourceUrl": "https://pakroz.com/jobs",
+   "sourceName": "Punjab Police official advertisement (punjabpolice.gov.pk)",
+   "sourceUrl": "https://punjabpolice.gov.pk/system/files/Add_job.pdf",
    "verified": true
   },
   {
-   "id": 10,
+   "id": 9000020,
    "title": "Driver Constable (BS-07)",
    "department": "Punjab Police",
    "jobType": "govt",
@@ -2987,12 +2987,12 @@
    "adPdfUrl": "https://punjabpolice.gov.pk/system/files/Add_job.pdf",
    "lastDate": "2027-01-18",
    "postedAt": "2026-12-30",
-   "sourceName": "PakRoz verified listings (30 Dec 2026 check)",
-   "sourceUrl": "https://pakroz.com/jobs",
+   "sourceName": "Punjab Police official advertisement (punjabpolice.gov.pk)",
+   "sourceUrl": "https://punjabpolice.gov.pk/system/files/Add_job.pdf",
    "verified": true
   },
   {
-   "id": 10,
+   "id": 9000021,
    "title": "Lady Constable (BS-07)",
    "department": "Punjab Police",
    "jobType": "govt",
@@ -3010,12 +3010,12 @@
    "adPdfUrl": "https://punjabpolice.gov.pk/system/files/Add_job.pdf",
    "lastDate": "2027-01-18",
    "postedAt": "2026-12-30",
-   "sourceName": "PakRoz verified listings (30 Dec 2026 check)",
-   "sourceUrl": "https://pakroz.com/jobs",
+   "sourceName": "Punjab Police official advertisement (punjabpolice.gov.pk)",
+   "sourceUrl": "https://punjabpolice.gov.pk/system/files/Add_job.pdf",
    "verified": true
   },
   {
-   "id": 10,
+   "id": 9000022,
    "title": "Traffic Assistant (BS-07)",
    "department": "Punjab Police",
    "jobType": "govt",
@@ -3033,8 +3033,8 @@
    "adPdfUrl": "https://punjabpolice.gov.pk/system/files/Add_job.pdf",
    "lastDate": "2027-01-18",
    "postedAt": "2026-12-30",
-   "sourceName": "PakRoz verified listings (30 Dec 2026 check)",
-   "sourceUrl": "https://pakroz.com/jobs",
+   "sourceName": "Punjab Police official advertisement (punjabpolice.gov.pk)",
+   "sourceUrl": "https://punjabpolice.gov.pk/system/files/Add_job.pdf",
    "verified": true
   },
   {
@@ -3056,8 +3056,8 @@
    "adPdfUrl": null,
    "lastDate": "2027-01-22",
    "postedAt": "2026-12-30",
-   "sourceName": "HBL people portal listing (22 Dec 2026), ilmia.pk reported on (30 Dec 2026 check)",
-   "sourceUrl": "https://ilmia.pk/hbl-infosec-trainee-karachi-2027-fresh-graduates-apply-online-22-january/",
+   "sourceName": "HBL official people portal listing (22 Dec 2026)",
+   "sourceUrl": "https://www.hblpeople.com",
    "verified": true
   },
   {
@@ -3079,8 +3079,8 @@
    "adPdfUrl": null,
    "lastDate": "2027-01-30",
    "postedAt": "2026-12-30",
-   "sourceName": "Al Baraka Bank careers portal listing (10 Dec 2026), niams.pk reported on (30 Dec 2026 check)",
-   "sourceUrl": "https://niams.pk/job/al-baraka-bank-relationship-manager-senior-relationship-manager-commercial-sme-jobs-2026-in-islamabad-karachi-lahore-apply-by-30-january-2027/",
+   "sourceName": "Al Baraka Bank official careers portal listing (10 Dec 2026)",
+   "sourceUrl": "https://careers.albaraka.com.pk",
    "verified": true
   }
  ]
