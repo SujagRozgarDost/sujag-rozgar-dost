@@ -180,12 +180,18 @@ def area_from_location(location, default):
 
 JUNK_TITLES = {"jd:", "jd", "job description", "key responsibilities", "-",
                "job detail", "responsibilities", "requirements", "qualifications",
-               "apply", "apply now", "click here", "view details", "details"}
+               "apply", "apply now", "click here", "view details", "details",
+               "advertisement", "advertisements", "find job", "find jobs",
+               "jobs", "careers", "career", "vacancies", "vacancy",
+               "current jobs", "job openings", "openings", "job opportunities",
+               "opportunities", "recruitment", "apply online", "home",
+               "search jobs", "situations vacant", "walk in interview"}
+JUNK_PREFIXES = ("job opportunities", "advertisement", "situations vacant")
 
 def validate_job(job, body=""):
     """Hard gate: a job that fails any check is never published."""
     title = job.get("title", "").strip()
-    if len(title) < 4 or title.lower() in JUNK_TITLES:
+    if len(title) < 4 or title.lower() in JUNK_TITLES or title.lower().startswith(JUNK_PREFIXES):
         return f"junk title {title!r}"
     if title.endswith(":"):
         return f"fragment title {title!r}"
@@ -332,6 +338,8 @@ def crawl_generic(source):
         seen.add(url)
         if len(seen) > 60:
             break
+        if url.lower().split("?")[0].endswith((".jpg", ".jpeg", ".png", ".gif", ".webp")):
+            continue  # ad image: post name/exact last date cannot be read reliably
         is_pdf = url.lower().split("?")[0].endswith(".pdf")
         try:
             body = fetch_pdf_text(url) if is_pdf else page_text(fetch(url))
@@ -364,10 +372,10 @@ def main():
     existing = data.get("jobs", [])
 
     # drop expired
-    junk = {"jd:", "jd", "job description", "key responsibilities", "-", "job detail"}
     kept = [j for j in existing
             if (not j.get("lastDate") or j["lastDate"] >= TODAY.isoformat())
-            and j.get("title", "").strip().lower() not in junk
+            and j.get("title", "").strip().lower() not in JUNK_TITLES
+            and not j.get("title", "").strip().lower().startswith(JUNK_PREFIXES)
             and len(j.get("title", "").strip()) >= 4
             and len(j.get("title", "").strip()) <= 100
             and not (j.get("title", "").strip().endswith(".")
