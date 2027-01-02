@@ -142,7 +142,13 @@ function render(){try{renderPrep()}catch(e){}
   $("l-remind").textContent=L.remind;$("notif-note").textContent=L.notifNote;
   $("s-sources").textContent=L.sources;$("sources-text").textContent=L.sourcesText;
   $("clear-data").textContent=L.clear;
-  document.querySelectorAll("nav.tabs button").forEach((b,i)=>b.textContent=L.tabs[i]);
+  const TAB_ICONS=[
+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>',
+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h14"/></svg>',
+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>'];
+document.querySelectorAll("nav.tabs button").forEach((b,i)=>{b.innerHTML=TAB_ICONS[i]+"<span>"+L.tabs[i]+"</span>";b.title=L.tabs[i];b.setAttribute("aria-label",L.tabs[i]);});
   $("notif-status").textContent="Notification: "+("Notification" in window?Notification.permission:"—");
   renderCV();
 }
